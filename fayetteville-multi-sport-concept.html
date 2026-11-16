@@ -1,0 +1,714 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Fayetteville Multi-Sport Concept</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: full-bleed 3D model with a floating title card (top-left), space inspector (right), control dock (bottom). Stacks below the model on phones. */
+:root{
+  --bg:#e7ece9; --panel:#ffffffee; --panel-solid:#ffffff; --ink:#14201c; --muted:#5a6b65; --line:#d3dcd8;
+  --accent:#d9480f; --accent-ink:#ffffff; --chip:#eef2f0;
+  --scene-bg:#dfe6e2; --scene-ground:#c9d6c4;
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1412; --panel:#151d1aee; --panel-solid:#151d1a; --ink:#e8efec; --muted:#93a59e; --line:#2a3632;
+  --accent:#ff7a3d; --accent-ink:#1a0d05; --chip:#1f2a26; --scene-bg:#111916; --scene-ground:#1c2a22; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1412; --panel:#151d1aee; --panel-solid:#151d1a; --ink:#e8efec; --muted:#93a59e; --line:#2a3632;
+  --accent:#ff7a3d; --accent-ink:#1a0d05; --chip:#1f2a26; --scene-bg:#111916; --scene-ground:#1c2a22; color-scheme:dark}
+
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45;overflow:hidden}
+.app{position:relative;height:100%;width:100%}
+#stage{position:absolute;inset:0;overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+.labels{position:absolute;inset:0;pointer-events:none}
+.lbl{position:absolute;transform:translate(-50%,-100%);font-family:var(--f-display);font-weight:700;font-size:12px;letter-spacing:.02em;
+  background:var(--panel-solid);color:var(--ink);border:1px solid var(--line);padding:3px 8px;border-radius:3px;white-space:nowrap;
+  pointer-events:auto;cursor:pointer;box-shadow:0 2px 8px #0002;transition:opacity .2s}
+.lbl small{font-family:var(--f-mono);font-weight:400;color:var(--muted);margin-left:6px;font-size:10.5px}
+.lbl.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.lbl.on small{color:var(--accent-ink);opacity:.85}
+.lbl.minor{font-size:11px;font-weight:500}
+.hide-labels .labels,.inside .labels{display:none}
+
+.card{position:absolute;z-index:2;background:var(--panel);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 24px #0000001a}
+.title{top:max(16px,env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));padding:14px 16px;max-width:360px}
+.eyebrow{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent)}
+h1{font-family:var(--f-display);font-weight:800;font-size:24px;line-height:1.05;margin:4px 0 8px;letter-spacing:-.01em;text-wrap:balance}
+.title p{margin:0;color:var(--muted);font-size:13px}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.spec b{display:block;font-family:var(--f-display);font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.spec span{font-size:11px;color:var(--muted);line-height:1.2;display:block}
+
+.inspector{top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:330px;max-height:calc(100% - 120px);overflow:auto;padding:16px}
+.inspector h2{font-family:var(--f-display);font-weight:800;font-size:20px;margin:2px 0 2px;line-height:1.1}
+.dims{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.inspector h3{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:14px 0 6px;font-weight:500}
+.inspector ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.inspector li{padding-left:12px;position:relative}
+.inspector li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;background:var(--accent);border-radius:1px}
+.inspector li em{font-style:normal;font-weight:600}
+.gap{margin-top:10px;font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.spaces{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.spaces button{font:500 12px var(--f-body);background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:4px 8px;cursor:pointer}
+.spaces button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.dock{left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom,0px));padding:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 32px)}
+.grp{display:flex;align-items:center;gap:4px}
+.grp > span{font-family:var(--f-mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-right:4px}
+.seg{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button,.btn{font:600 12.5px var(--f-body);background:transparent;color:var(--ink);border:0;padding:7px 10px;cursor:pointer;white-space:nowrap}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.btn{border:1px solid var(--line);border-radius:4px}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:focus-visible,.lbl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sep{width:1px;height:24px;background:var(--line)}
+
+.foot{position:absolute;z-index:2;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));font-size:11px;color:var(--muted);max-width:280px;line-height:1.35;background:var(--panel);padding:8px 10px;border-radius:4px;border:1px solid var(--line)}
+.exit{position:absolute;top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:none}
+.present .card,.present .foot{display:none}
+.present .exit{display:block;opacity:.35}
+.present .exit:hover{opacity:1}
+
+@media (max-width:1180px){ .foot{display:none} }
+@media (max-width:900px){
+  body{overflow:auto}
+  .app{height:auto;display:flex;flex-direction:column;gap:12px;padding-bottom:16px}
+  #stage{position:relative;height:62vh;min-height:340px}
+  .card{position:static;transform:none;backdrop-filter:none;box-shadow:none;margin:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));max-width:none;width:auto;max-height:none}
+  .title{order:-1;margin-top:12px}
+  .dock{justify-content:flex-start}
+  .present .card{display:block}
+  .present .exit{display:none}
+}
+@media (prefers-reduced-motion: reduce){ .lbl{transition:none} }
+</style>
+
+<div class="app" id="app">
+  <section class="card title" aria-label="About this concept" hidden>
+    <div class="eyebrow">Concept model · Experience Fayetteville</div>
+    <h1>The building 28 events asked us for</h1>
+    <p>Every space below is sized from the requirements in the RFPs Fayetteville couldn't say yes to.</p>
+    <div class="specs">
+      <div class="spec"><b>~115K</b><span>sq ft under roof</span></div>
+      <div class="spec"><b>6 / 12</b><span>basketball / volleyball courts</span></div>
+      <div class="spec"><b>3,000</b><span>seat championship court</span></div>
+    </div>
+  </section>
+
+  <div id="stage" aria-label="3D model of the concept complex. Drag to orbit, scroll or pinch to zoom.">
+    <div class="labels" id="labels"></div>
+    <button class="btn exit" id="exitPresent" type="button">Exit present mode</button>
+  </div>
+
+  <aside class="card inspector" id="inspector" aria-live="polite" hidden></aside>
+
+  <nav class="card dock" aria-label="Model controls">
+    <div class="grp"><span>Court hall</span>
+      <div class="seg" id="floorSeg">
+        <button type="button" data-floor="bb" aria-pressed="true">Basketball</button>
+        <button type="button" data-floor="vb" aria-pressed="false">Volleyball</button>
+        <button type="button" data-floor="mats" aria-pressed="false">Cheer &amp; mats</button>
+      </div>
+      <button class="btn" type="button" id="divBtn" aria-pressed="false">Dividers down</button>
+    </div>
+    <div class="grp"><span>Arena</span>
+      <div class="seg" id="arenaSeg">
+        <button type="button" data-arena="court" aria-pressed="true">Championship</button>
+        <button type="button" data-arena="ring" aria-pressed="false">Fight night</button>
+      </div>
+    </div>
+    <div class="grp"><span>Field</span>
+      <div class="seg" id="fieldSeg">
+        <button type="button" data-field="football" aria-pressed="true">Football</button>
+        <button type="button" data-field="soccer" aria-pressed="false">Soccer</button>
+        <button type="button" data-field="lacrosse" aria-pressed="false">Lacrosse</button>
+      </div>
+    </div>
+    <div class="sep" aria-hidden="true"></div>
+    <div class="grp">
+      <button class="btn" type="button" id="insideBtn" aria-pressed="false">Step inside</button>
+      <button class="btn" type="button" id="roofBtn" aria-pressed="false">Roof on</button>
+      <button class="btn" type="button" id="tourBtn" aria-pressed="false">Tour</button>
+      <button class="btn" type="button" id="orbitBtn" aria-pressed="false">Fly-around</button>
+      <button class="btn" type="button" id="labelBtn" aria-pressed="true">Labels</button>
+      <button class="btn" type="button" id="presentBtn">Present</button>
+    </div>
+  </nav>
+
+  <div class="foot">Concept massing model for a student pitch, not an architectural design. Space sizes come from rights holders' RFP requirements in Experience Fayetteville's lost business report.</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Space data (from the lost business report) ---------- */
+const SPACES = [
+  { id:'hall', name:'Main court hall', short:'Court hall', sqft:48000, dims:'300 × 160 ft · column-free · 25 ft clear',
+    box:[0,0,300,160], h:32, anchor:[150,34,80],
+    view:{pos:[150,260,430], target:[150,0,70]},
+    needs:['<em>Hype Nation Volleyball:</em> 12 volleyball courts under one roof, ~2,400 spectators',
+      '<em>Pacific Coast Cheer:</em> 45,000 sq ft unobstructed, 25 ft+ ceiling',
+      '<em>USA Boxing:</em> 45,000 sq ft of flat floor for 4–5 rings',
+      '<em>Elite Sports Tour:</em> 4–6 basketball or 6–8 pickleball courts',
+      '<em>NCBBA Fall Invitational:</em> 4+ hardwood courts with scoreboards',
+      '<em>FUJIBJJ</em> 15,000 sq ft · <em>StarQuest Dance</em> 18,000 sq ft'],
+    gap:'Horseshoes (2030) needs a 50,000 sq ft concrete hall. A removable court floor over sealed concrete would open it.' },
+  { id:'arena', name:'Championship arena', short:'Arena', sqft:25200, dims:'140 × 180 ft · 80 × 120 ft floor · 2,500–3,000 seats',
+    box:[300,-10,440,170], h:50, anchor:[370,54,80],
+    view:{pos:[520,130,250], target:[370,0,80]},
+    needs:['<em>USA Boxing:</em> seating for 2,500',
+      '<em>Peak Fighting Championship:</em> 3,000+ capacity',
+      '<em>NCBA Collegiate Boxing:</em> 2 rings, 500+ seats',
+      '<em>NCBBA National Championship:</em> college-size court, locker rooms, scoreboard',
+      '<em>LOVB:</em> 80 × 120 ft floor, 40 ft ceiling'],
+    gap:'LOVB Pro also needs 5,000+ seats. This arena stops at ~3,000 on purpose: the bigger bowl is a different building.' },
+  { id:'warm', name:'Warm-up gym', short:'Warm-up gym', sqft:15000, dims:'125 × 120 ft · 2 courts',
+    box:[0,-130,125,-10], h:28, anchor:[62,30,-70],
+    view:{pos:[-120,120,-200], target:[62,0,-70]},
+    needs:['<em>Pacific Coast Cheer:</em> 15,000 sq ft warm-up (required)',
+      '<em>USA Boxing:</em> 7,500 sq ft workout room',
+      '<em>USA Dodgeball:</em> 1,000 sq ft warm-up and operations space',
+      'Doubles as a 2-court community gym on weekdays',
+      '<em>Divider curtains</em> between courts (our team\'s idea, not an RFP ask)'] },
+  { id:'wing', name:'Meeting & support wing', short:'Meeting rooms', sqft:18375, dims:'175 × 105 ft',
+    box:[125,-115,300,-10], h:20, anchor:[212,24,-62],
+    view:{pos:[212,170,-250], target:[212,0,-62]},
+    needs:['<em>Event hall for 300:</em> USA Boxing draw room, NCBA reception for 250',
+      '<em>Check-in hall, 3,500 sq ft:</em> USA Boxing',
+      '<em>Officials room for 100</em> and meeting rooms for 60 (USA Boxing, NCBA)',
+      '<em>4 locker rooms:</em> LOVB, NCBBA nationals; dressing rooms for StarQuest'] },
+  { id:'lobby', name:'Lobby & concourse', short:'Lobby', sqft:8700, dims:'290 × 30 ft · glass front',
+    box:[150,170,440,200], h:34, anchor:[295,38,185],
+    view:{pos:[260,60,330], target:[295,10,180]},
+    needs:['<em>Ticket entry gate:</em> NCBBA, LOVB box office',
+      '<em>Registration and vendor marketplace:</em> Pacific Coast Cheer',
+      '<em>Concessions:</em> NCBBA, NCBA'] },
+  { id:'dock', name:'Loading dock', short:'Loading dock', sqft:0, dims:'2 bays · broadcast truck pad',
+    box:[330,-75,430,-10], h:16, anchor:[380,18,-45], minor:true,
+    view:{pos:[480,90,-190], target:[380,0,-45]},
+    needs:['<em>StarQuest Dance:</em> parking for two 53 ft trailers',
+      '<em>USA Boxing:</em> forklift for 6,000 lb',
+      '<em>LOVB:</em> loading dock, production and satellite trucks',
+      '<em>FUJIBJJ:</em> overhead or double-door load-in'] },
+  { id:'park', name:'South parking lot', short:'South lot', sqft:0, dims:'Main lot by the lobby · free',
+    box:[40,225,440,330], h:4, anchor:[240,8,278], minor:true,
+    view:{pos:[90,160,470], target:[240,0,278]},
+    needs:['<em>USA Boxing</em> and <em>NCBA:</em> free parking',
+      'Parking was the #1 parent complaint in our interviews (AAO)',
+      'Tournament changeovers need room for about double the crowd (Parks & Rec)'] },
+  { id:'parkN', name:'North parking lot', short:'North lot', sqft:0, dims:'Second lot by the warm-up gym, meeting rooms and field',
+    box:[40,-255,440,-150], h:4, anchor:[240,8,-205], minor:true,
+    view:{pos:[90,170,-430], target:[240,0,-205]},
+    needs:['<em>Why two lots:</em> at changeover the next session\'s teams and families arrive before the last ones leave, so parking needs room for about double the crowd (Parks & Rec)',
+      'Parking was the #1 parent complaint in our interviews (AAO)',
+      '<em>USA Boxing</em> and <em>NCBA:</em> free parking; <em>LOVB:</em> room for production and satellite trucks'],
+    gap:'Splitting the parking also splits the traffic: field and warm-up crowds use the north lot, arena and court-hall crowds use the south lot.' },
+  { id:'field', eyebrow:'Outdoor space', name:'Outdoor turf field', short:'Turf field', sqft:0, dims:'240 × 380 ft · lighted · ~1,500 seats',
+    box:[528,-170,800,210], h:30, anchor:[680,34,20],
+    view:{pos:[900,210,330], target:[680,0,20]},
+    needs:['<em>Legend2Legacy youth football:</em> lighted fields and a main stadium for championships',
+      '<em>Tropical Rugby 7s:</em> stadium field for 1,000–2,000 with scoreboard, press box and PA',
+      '<em>Elite Sports Tour soccer:</em> parks or complexes with 3–5 fields (regional 2027+)',
+      '<em>Rugby 7s:</em> indoor rooms for officials, storage and reception next to the field, which the main building covers',
+      '<em>Lacrosse:</em> our team\'s idea; no lacrosse event is in the report'],
+    gap:'Outdoor events are about 10% of the lost room nights (1,315–1,650). One lighted championship field covers the stadium games; weekends that need 5–14 fields at once still need a field complex like Kessler.' }
+];
+
+/* ---------- Renderer / scene ---------- */
+const stage = $('#stage');
+const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 2, 6000);
+const DEFAULT_VIEW = {pos:[-170,680,900], target:[440,0,20]};
+camera.position.set(...DEFAULT_VIEW.pos);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.target.set(...DEFAULT_VIEW.target);
+controls.enableDamping = true; controls.dampingFactor = .08;
+controls.maxPolarAngle = Math.PI*0.47; controls.minDistance = 60; controls.maxDistance = 1800;
+controls.autoRotateSpeed = 0.6;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9a90, 0.75));
+const sun = new THREE.DirectionalLight(0xffffff, 0.85);
+sun.position.set(-140,600,220); sun.target.position.set(390,0,30);
+sun.castShadow = true; sun.shadow.mapSize.set(3072,3072);
+Object.assign(sun.shadow.camera,{left:-620,right:620,top:620,bottom:-620,near:10,far:1800});
+sun.shadow.bias = -0.0008;
+scene.add(sun, sun.target);
+
+const maxAniso = renderer.capabilities.getMaxAnisotropy();
+function tex(wFt,hFt,ppf,draw){
+  const c = document.createElement('canvas');
+  c.width = Math.round(wFt*ppf); c.height = Math.round(hFt*ppf);
+  const g = c.getContext('2d'); draw(g,ppf,c);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = maxAniso;
+  return t;
+}
+function floorPlane(x0,z0,x1,z1,y,map,color){
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),
+    new THREE.MeshStandardMaterial({map:map||null,color:color||0xffffff,roughness:.85}));
+  m.rotation.x = -Math.PI/2; m.position.set((x0+x1)/2,y,(z0+z1)/2); m.receiveShadow = true;
+  scene.add(m); return m;
+}
+function box(w,h,d,x,y,z,mat){
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y+h/2,z); m.castShadow = true; m.receiveShadow = true; scene.add(m); return m;
+}
+
+/* ---------- Ground + site ---------- */
+const groundMat = new THREE.MeshStandardMaterial({color:0xc9d6c4,roughness:1});
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000,4000), groundMat);
+ground.rotation.x = -Math.PI/2; ground.position.y = -0.6; ground.receiveShadow = true; scene.add(ground);
+// site pad
+floorPlane(-40,-275,840,350,-0.3,null,0xb8c4b6);
+
+// parking lot texture
+const parkTex = tex(400,105,4,(g,s)=>{
+  g.fillStyle='#4a5250'; g.fillRect(0,0,400*s,105*s);
+  g.strokeStyle='#e9ecea'; g.lineWidth=0.5*s;
+  [[6,24],[57,24]].forEach(([y0,len])=>{ for(let x=10;x<=390;x+=9){ g.beginPath(); g.moveTo(x*s,y0*s); g.lineTo(x*s,(y0+18)*s); g.stroke(); } });
+  [[78,18]].forEach(([y0])=>{ for(let x=10;x<=390;x+=9){ g.beginPath(); g.moveTo(x*s,y0*s); g.lineTo(x*s,(y0+18)*s); g.stroke(); } });
+  g.fillStyle='#e9ecea'; g.font=`700 ${7*s}px Archivo, sans-serif`; g.fillText('FREE PARKING',12*s,52*s);
+});
+floorPlane(40,225,440,330,0,parkTex);
+floorPlane(40,-255,440,-150,0,parkTex);
+// north access drive along the arena to the dock and north lot
+floorPlane(440,-255,520,180,-0.1,null,0x6b7371);
+floorPlane(300,-145,440,-130,-0.1,null,0x6b7371);
+// drive + drop-off
+floorPlane(150,200,440,225,-0.1,null,0x6b7371);
+floorPlane(440,180,520,330,-0.1,null,0x6b7371);
+// cars
+(function cars(){
+  const geo = new THREE.BoxGeometry(6.5,5,15);
+  const palette=[0x2f3b45,0xdedede,0x9aa5ad,0x8a1c1c,0x234a7a,0x1f1f1f,0xc9c2b2];
+  const rows=[{z:240},{z:291},{z:313},{z:-240},{z:-189},{z:-167}];
+  let rnd=7; const r=()=> (rnd=(rnd*9301+49297)%233280)/233280;
+  rows.forEach(row=>{ for(let x=14.5;x<392;x+=9){ if(r()<0.32) continue;
+    const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:palette[Math.floor(r()*palette.length)],roughness:.5}));
+    m.position.set(40+x,2.5,row.z); m.castShadow=true; scene.add(m);} });
+})();
+/* ---------- Floor textures ---------- */
+const WOOD='#d7a46b', WOOD2='#cf9a5f', LINE='#ffffff', PAINT='#d9480f', PAINT2='#1f4e79';
+function wood(g,w,h,s){ g.fillStyle=WOOD; g.fillRect(0,0,w*s,h*s); g.fillStyle=WOOD2; for(let y=0;y<h;y+=2.2){ if((y/2.2)%2<1) g.fillRect(0,y*s,w*s,1.1*s);} }
+function bbCourt(g,s,x,y,rot,keyColor){ // 94 x 50 court with top-left at x,y (rot: vertical)
+  g.save(); g.translate(x*s,y*s); if(rot){ g.translate(50*s,0); g.rotate(Math.PI/2); }
+  const W=94,H=50; g.lineWidth=0.35*s; g.strokeStyle=LINE;
+  g.fillStyle=keyColor; g.fillRect(0,(H-16)/2*s,19*s,16*s); g.fillRect((W-19)*s,(H-16)/2*s,19*s,16*s);
+  g.globalAlpha=.25; g.fillRect(W/2*s-6*s,H/2*s-6*s,12*s,12*s); g.globalAlpha=1;
+  g.strokeRect(0,0,W*s,H*s); g.beginPath(); g.moveTo(W/2*s,0); g.lineTo(W/2*s,H*s); g.stroke();
+  g.beginPath(); g.arc(W/2*s,H/2*s,6*s,0,Math.PI*2); g.stroke();
+  [[0,1],[W,-1]].forEach(([bx,d])=>{
+    g.strokeRect(Math.min(bx,bx+19*d)*s,(H-16)/2*s,19*s,16*s);
+    g.beginPath(); g.arc((bx+19*d)*s,H/2*s,6*s,d>0?-Math.PI/2:Math.PI/2,d>0?Math.PI/2:Math.PI*1.5); g.stroke();
+    g.beginPath(); g.moveTo(bx*s,3*s); g.lineTo((bx+14*d)*s,3*s);
+    g.arc((bx+5.25*d)*s,H/2*s,22*s, d>0?-Math.asin((H/2-3)/22):Math.PI+Math.asin((H/2-3)/22), d>0?Math.asin((H/2-3)/22):Math.PI-Math.asin((H/2-3)/22), d<0);
+    g.lineTo(bx*s,(H-3)*s); g.stroke();
+  });
+  g.restore();
+}
+function vbCourt(g,s,x,y){ // 59 x 29.5
+  const W=59,H=29.5; g.fillStyle='#2b6cb0'; g.fillRect((x-6)*s,(y-6)*s,(W+12)*s,(H+12)*s);
+  g.fillStyle='#e07a2f'; g.fillRect(x*s,y*s,W*s,H*s);
+  g.strokeStyle=LINE; g.lineWidth=0.35*s; g.strokeRect(x*s,y*s,W*s,H*s);
+  g.beginPath(); g.moveTo((x+W/2)*s,y*s); g.lineTo((x+W/2)*s,(y+H)*s);
+  g.moveTo((x+W/2-9.84)*s,y*s); g.lineTo((x+W/2-9.84)*s,(y+H)*s);
+  g.moveTo((x+W/2+9.84)*s,y*s); g.lineTo((x+W/2+9.84)*s,(y+H)*s); g.stroke();
+}
+function label(g,s,text,x,y,size,color,align){ g.fillStyle=color||'#14201c'; g.font=`700 ${size*s}px Archivo, Arial Narrow, sans-serif`; g.textAlign=align||'left'; g.textBaseline='middle'; g.fillText(text,x*s,y*s); }
+
+const PPF=8;
+const hallTex = {
+  bb: tex(300,160,PPF,(g,s)=>{ wood(g,300,160,s);
+    for(let r=0;r<2;r++) for(let c=0;c<3;c++) bbCourt(g,s,4.5+c*98.5,20+r*70,false,(r+c)%2?PAINT2:PAINT);
+    label(g,s,'6 BASKETBALL COURTS · COLUMN-FREE · 25 FT CLEAR',150,80,4,'#7a4d1f','center'); }),
+  vb: tex(300,160,PPF,(g,s)=>{ wood(g,300,160,s);
+    for(let r=0;r<3;r++) for(let c=0;c<4;c++) vbCourt(g,s,12.8+c*71.8,17.9+r*47.4);
+    label(g,s,'12 VOLLEYBALL COURTS · HYPE NATION FORMAT',150,157,3.6,'#7a4d1f','center'); }),
+  mats: tex(300,160,PPF,(g,s)=>{ wood(g,300,160,s);
+    // two cheer spring floors 54x42
+    [[14,14],[14,104]].forEach(([x,y])=>{ g.fillStyle='#1f4e79'; g.fillRect(x*s,y*s,54*s,42*s); g.strokeStyle='#ffffff'; g.lineWidth=.3*s;
+      for(let i=6;i<54;i+=6){ g.beginPath(); g.moveTo((x+i)*s,y*s); g.lineTo((x+i)*s,(y+42)*s); g.stroke(); } });
+    label(g,s,'CHEER FLOORS',41,64,3.6,'#7a4d1f','center');
+    // jiu-jitsu mats grid 8 x 32x32
+    for(let r=0;r<2;r++) for(let c=0;c<4;c++){ const x=90+c*36,y=22+r*62; g.fillStyle=(r+c)%2?'#2f855a':'#b83232'; g.fillRect(x*s,y*s,32*s,32*s);
+      g.strokeStyle='#ffffff'; g.lineWidth=.3*s; g.strokeRect((x+4)*s,(y+4)*s,24*s,24*s); }
+    label(g,s,'JIU-JITSU MATS',152,90,3.6,'#7a4d1f','center');
+    // dance stage
+    g.fillStyle='#3b3b3b'; g.fillRect(242*s,30*s,50*s,100*s); label(g,s,'DANCE STAGE',267,80,3.4,'#ffffff','center');
+  })
+};
+const hallFloor = floorPlane(0,0,300,160,0.2,hallTex.bb);
+
+const arenaFloorTex = tex(140,180,PPF,(g,s)=>{ g.fillStyle='#2a2f35'; g.fillRect(0,0,140*s,180*s);
+  g.fillStyle=WOOD; g.fillRect(30*s,30*s,80*s,120*s); g.save(); g.translate(30*s,30*s);
+  // championship court rotated to fit 80x120 (court 94x50 along z)
+  g.restore(); bbCourt(g,s,45,43,true,PAINT); label(g,s,'80 × 120 FT FLOOR',70,154,3.6,'#ffffff','center'); });
+floorPlane(300,-10,440,170,0.2,arenaFloorTex);
+
+const warmTex = tex(125,120,PPF,(g,s)=>{ wood(g,125,120,s); bbCourt(g,s,15.5,8,false,PAINT2); bbCourt(g,s,15.5,64,false,PAINT2); });
+floorPlane(0,-130,125,-10,0.2,warmTex);
+
+const wingTex = tex(175,105,PPF,(g,s)=>{ g.fillStyle='#e8ebe9'; g.fillRect(0,0,175*s,105*s);
+  const rooms=[[0,0,75,58,'EVENT HALL · 300','#f3d9c9'],[75,0,70,50,'CHECK-IN · 3,500 SQ FT','#dbe7f2'],[145,0,30,50,'OFFICIALS · 100','#e6e0f2'],
+    [0,64,25,41,'MTG 60','#e3efe0'],[25,64,25,41,'MTG 60','#e3efe0'],[50,64,25,41,'MTG 60','#e3efe0'],
+    [75,64,25,41,'LOCKER','#f2ecd8'],[100,64,25,41,'LOCKER','#f2ecd8'],[125,64,25,41,'LOCKER','#f2ecd8'],[150,64,25,41,'LOCKER','#f2ecd8']];
+  rooms.forEach(([x,y,w,h,t,c])=>{ g.fillStyle=c; g.fillRect(x*s,y*s,w*s,h*s); g.strokeStyle='#5a6b65'; g.lineWidth=.8*s; g.strokeRect(x*s,y*s,w*s,h*s);
+    label(g,s,t,x+w/2,y+h/2,w<30?2.8:3.6,'#14201c','center'); });
+  label(g,s,'CORRIDOR',100,59,2.6,'#5a6b65','center'); });
+floorPlane(125,-115,300,-10,0.2,wingTex);
+
+const lobbyTex = tex(290,30,PPF,(g,s)=>{ g.fillStyle='#d6d9d6'; g.fillRect(0,0,290*s,30*s);
+  g.fillStyle='#c4c9c5'; for(let x=0;x<290;x+=10) g.fillRect(x*s,0,0.3*s,30*s);
+  label(g,s,'TICKETS · REGISTRATION',40,15,3.4,'#14201c','center'); label(g,s,'VENDOR MARKETPLACE',145,15,3.4,'#14201c','center'); label(g,s,'CONCESSIONS',250,15,3.4,'#14201c','center'); });
+floorPlane(150,170,440,200,0.2,lobbyTex);
+
+// loading apron
+floorPlane(330,-75,430,-10,0.1,null,0x7d8583);
+const truckMat=new THREE.MeshStandardMaterial({color:0xf2f2f2,roughness:.5}), cabMat=new THREE.MeshStandardMaterial({color:0xd9480f,roughness:.5});
+[[352,-60],[378,-60]].forEach(([x,z])=>{ box(8.5,13,48,x,0,z+10,truckMat); box(8.5,10,9,x,0,z-21,cabMat); });
+box(8.5,12,30,410,0,-50,new THREE.MeshStandardMaterial({color:0x2d3a46}));
+box(2,12,4,410,12,-50,new THREE.MeshStandardMaterial({color:0xcfd6db})); // dish base
+const dish=new THREE.Mesh(new THREE.SphereGeometry(4,16,8,0,Math.PI*2,0,Math.PI/3),new THREE.MeshStandardMaterial({color:0xffffff,side:THREE.DoubleSide}));
+dish.position.set(410,26,-50); dish.rotation.x=-0.9; scene.add(dish);
+
+/* ---------- Seating bowl (arena) ---------- */
+const seatMat=new THREE.MeshStandardMaterial({color:0x8d2a12,roughness:.7}), seatMat2=new THREE.MeshStandardMaterial({color:0xa8361a,roughness:.7});
+(function bowl(){ const x0=300,z0=-10,x1=440,z1=170, fx0=330,fz0=20,fx1=410,fz1=140; const steps=6, depth=5, rise=3;
+  for(let i=0;i<steps;i++){ const m=i%2?seatMat:seatMat2, y=i*rise, d=depth, off=i*depth;
+    box(fx1-fx0+2*off+2*d, rise, d, (fx0+fx1)/2, y, fz0-off-d/2, m);      // north
+    box(fx1-fx0+2*off+2*d, rise, d, (fx0+fx1)/2, y, fz1+off+d/2, m);      // south
+    box(d, rise, fz1-fz0+2*off, fx0-off-d/2, y, (fz0+fz1)/2, m);          // west
+    box(d, rise, fz1-fz0+2*off, fx1+off+d/2, y, (fz0+fz1)/2, m); }        // east
+})();
+// boxing ring
+const ring=new THREE.Group();
+(function(){ const base=new THREE.Mesh(new THREE.BoxGeometry(24,4,24),new THREE.MeshStandardMaterial({color:0x1f4e79})); base.position.y=2; ring.add(base);
+  const canvas=new THREE.Mesh(new THREE.BoxGeometry(22,0.3,22),new THREE.MeshStandardMaterial({color:0xf2f2f2})); canvas.position.y=4.15; ring.add(canvas);
+  const pm=new THREE.MeshStandardMaterial({color:0xd9480f}); [[-11,-11],[11,-11],[-11,11],[11,11]].forEach(([x,z])=>{ const p=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,5.5,8),pm); p.position.set(x,6.7,z); ring.add(p); });
+  const rm=new THREE.MeshStandardMaterial({color:0xffffff}); [6,7.5,9].forEach(y=>{ [[0,-11,22,0],[0,11,22,0],[-11,0,0,22],[11,0,0,22]].forEach(([x,z,w,d])=>{ const r=new THREE.Mesh(new THREE.BoxGeometry(w||.25,.25,d||.25),rm); r.position.set(x,y,z); ring.add(r); }); });
+  ring.position.set(370,0.2,80); ring.visible=false; ring.traverse(o=>{o.castShadow=true}); scene.add(ring); })();
+
+/* ---------- Walls, roofs, glass ---------- */
+const wallMat=new THREE.MeshStandardMaterial({color:0xf1f3f2,roughness:.9});
+const roofMat=new THREE.MeshStandardMaterial({color:0xe3e7e5,roughness:.8});
+const glassMat=new THREE.MeshStandardMaterial({color:0x9cc3d5,roughness:.1,metalness:.2,transparent:true,opacity:.45});
+const walls=[], roofs=[];
+function shell(x0,z0,x1,z1,h,opt){ opt=opt||{}; const t=1.5, mat=opt.glass?glassMat:wallMat;
+  const sides=[[x1-x0+t,(x0+x1)/2,z0,'x'],[x1-x0+t,(x0+x1)/2,z1,'x'],[z1-z0,x0,(z0+z1)/2,'z'],[z1-z0,x1,(z0+z1)/2,'z']];
+  sides.forEach(([len,cx,cz,ax],i)=>{ if(opt.skip&&opt.skip.includes(i)) return;
+    const m=box(ax==='x'?len:t,h,ax==='x'?t:len,cx,0,cz,(opt.glassSide===i)?glassMat:mat);
+    m.userData.fullH=h; walls.push(m); });
+  const r=box(x1-x0+3,1.5,z1-z0+3,(x0+x1)/2,h,(z0+z1)/2,roofMat); r.castShadow=false; r.visible=false; roofs.push(r);
+  // roof trusses hint line
+}
+shell(0,0,300,160,32,{skip:[1]});
+shell(300,-10,440,170,50);
+shell(0,-130,125,-10,28,{skip:[1]});
+shell(125,-115,300,-10,20,{skip:[1]});
+shell(150,170,440,200,34,{glassSide:1,skip:[0]});
+// interior partition between hall and wing/warm-up (north wall of hall)
+const part=box(301.5,32,1.5,150,0,0,wallMat); part.userData.fullH=32; walls.push(part);
+const part2=box(1.5,32,170,0,0,85,wallMat); part2.userData.fullH=32; walls.push(part2);
+const part3=box(150,34,1.5,75,0,160,wallMat); part3.userData.fullH=34; walls.push(part3);
+const part4=box(301.5,28,1.5,150,0,-10,wallMat); part4.userData.fullH=28; walls.push(part4);
+const dockDoorMat=new THREE.MeshStandardMaterial({color:0x5a6b65}); [352,378].forEach(x=>box(12,14,0.6,x,0,-10.9,dockDoorMat));
+
+let roofOn=false;
+function applyShell(){ walls.forEach(w=>{ const full=w.userData.fullH, show=roofOn?full:Math.min(9,full);
+    w.scale.y=show/full; w.position.y=show/2; });
+  roofs.forEach(r=>r.visible=roofOn); if(window.__fx) window.__fx.visible=roofOn; }
+applyShell();
+
+/* ---------- Divider curtains (court hall) ---------- */
+// Drop from a 30 ft ceiling track to the floor: open mesh net on top, solid vinyl below.
+const TRACK_Y=30, DROP=29.6;
+const curtainTex=(function(){ const c=document.createElement('canvas'); c.width=256; c.height=512; const g=c.getContext('2d');
+  const netH=512*0.38; g.clearRect(0,0,256,512);
+  g.strokeStyle='rgba(235,240,245,0.75)'; g.lineWidth=2;
+  for(let x=0;x<=256;x+=16){ g.beginPath(); g.moveTo(x,0); g.lineTo(x,netH); g.stroke(); }
+  for(let y=0;y<=netH;y+=16){ g.beginPath(); g.moveTo(0,y); g.lineTo(256,y); g.stroke(); }
+  g.fillStyle='#1d2b45'; g.fillRect(0,netH,256,512-netH);
+  g.fillStyle='#d9480f'; g.fillRect(0,netH,256,10); g.fillRect(0,512-26,256,8);
+  g.fillStyle='rgba(255,255,255,0.08)'; for(let x=0;x<256;x+=32) g.fillRect(x,netH,3,512-netH);
+  const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.wrapS=THREE.RepeatWrapping; t.anisotropy=maxAniso; return t; })();
+const DIVIDER_LAYOUT={
+  bb:   {x:[100.75,199.25], z:[80]},
+  vb:   {x:[78.2,150,221.8], z:[56.35,103.75]},
+  mats: {x:[79,236], z:[]}
+};
+const dividerGroup=new THREE.Group(); scene.add(dividerGroup);
+let dividerT=0, dividerTarget=0;
+function curtain(len, alongX){
+  const tx=curtainTex.clone(); tx.needsUpdate=true; tx.repeat.set(len/24,1);
+  const geo=new THREE.PlaneGeometry(len,DROP); geo.translate(0,-DROP/2,0);
+  const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:tx,transparent:true,side:THREE.DoubleSide,roughness:.9,depthWrite:false}));
+  if(!alongX) m.rotation.y=Math.PI/2; m.castShadow=true; m.userData.curtain=true; return m;
+}
+function buildDividers(mode){
+  while(dividerGroup.children.length) dividerGroup.remove(dividerGroup.children[0]);
+  const L=DIVIDER_LAYOUT[mode], trackMat=new THREE.MeshStandardMaterial({color:0x3a4744});
+  const add=(len,alongX,x,z)=>{ const c=curtain(len,alongX); c.position.set(x,TRACK_Y,z); dividerGroup.add(c);
+    const tr=new THREE.Mesh(new THREE.BoxGeometry(alongX?len:0.8,0.8,alongX?0.8:len),trackMat); tr.position.set(x,TRACK_Y+0.4,z); tr.userData.track=true; dividerGroup.add(tr); };
+  L.x.forEach(x=>add(158,false,x,80));
+  L.z.forEach(z=>add(298,true,150,z));
+  applyDividers();
+}
+function applyDividers(){ const k=Math.max(0.001,dividerT);
+  dividerGroup.children.forEach(o=>{ if(o.userData.curtain){ o.scale.y=k; o.visible=dividerT>0.002; } else o.visible=dividerT>0.002; }); }
+function stepDividers(){ if(dividerT===dividerTarget) return;
+  const sp=reduceMotion?1:0.022; dividerT+= Math.sign(dividerTarget-dividerT)*sp;
+  if(Math.abs(dividerT-dividerTarget)<sp) dividerT=dividerTarget; applyDividers(); }
+let floorMode='bb'; buildDividers(floorMode);
+/* ---------- Interior details ---------- */
+const basic=c=>new THREE.MeshBasicMaterial({color:c});
+const steel=new THREE.MeshStandardMaterial({color:0x8b979c,roughness:.4,metalness:.6});
+const glassBoard=new THREE.MeshStandardMaterial({color:0xe9f1f5,roughness:.1,transparent:true,opacity:.7});
+const rimMat=new THREE.MeshStandardMaterial({color:0xd9480f,roughness:.4});
+function hoop(x,z,dir,grp){ // dir: +1 faces +x, -1 faces -x
+  const g=new THREE.Group();
+  const bb=new THREE.Mesh(new THREE.BoxGeometry(0.3,3.5,6),glassBoard); bb.position.set(0,11.75,0); g.add(bb);
+  const sq=new THREE.Mesh(new THREE.BoxGeometry(0.32,1.5,2),new THREE.MeshBasicMaterial({color:0xffffff,wireframe:true})); sq.position.set(0,11,0); g.add(sq);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(0.75,0.06,6,20),rimMat); rim.rotation.x=Math.PI/2; rim.position.set(dir*0.95,10,0); g.add(rim);
+  const arm=new THREE.Mesh(new THREE.BoxGeometry(0.25,TRACK_Y-13.5,0.25),steel); arm.position.set(-dir*0.4,13.5+(TRACK_Y-13.5)/2,0); g.add(arm);
+  g.position.set(x,0,z); g.traverse(o=>o.castShadow=true); grp.add(g); }
+const hoopsGroup=new THREE.Group(), netsGroup=new THREE.Group(), fixturesGroup=new THREE.Group();
+scene.add(hoopsGroup,netsGroup,fixturesGroup);
+for(let r=0;r<2;r++) for(let c=0;c<3;c++){ const x0=4.5+c*98.5, z0=20+r*70; hoop(x0+4,z0+25,1,hoopsGroup); hoop(x0+90,z0+25,-1,hoopsGroup); }
+// warm-up gym hoops (always on)
+[[15.5,-122],[15.5,-66]].forEach(([x0,z0])=>{ hoop(x0+4,z0+25,1,scene); hoop(x0+90,z0+25,-1,scene); });
+// volleyball nets
+const netMat=new THREE.MeshStandardMaterial({color:0x111111,transparent:true,opacity:.55,side:THREE.DoubleSide});
+for(let r=0;r<3;r++) for(let c=0;c<4;c++){ const x=12.8+c*71.8+29.5, z0=17.9+r*47.4;
+  const n=new THREE.Mesh(new THREE.PlaneGeometry(32,3.3),netMat); n.rotation.y=Math.PI/2; n.position.set(x,6.3,z0+14.75); netsGroup.add(n);
+  const tape=new THREE.Mesh(new THREE.BoxGeometry(0.15,0.25,32),basic(0xffffff)); tape.position.set(x,7.95,z0+14.75); netsGroup.add(tape);
+  [z0-1.5,z0+31].forEach(z=>{ const p=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,8.5,8),steel); p.position.set(x,4.25,z); p.castShadow=true; netsGroup.add(p); }); }
+netsGroup.visible=false;
+// retractable bleachers along the hall's north and south walls
+const bleachMat=new THREE.MeshStandardMaterial({color:0x6d7b80,roughness:.6}), bleachSeat=new THREE.MeshStandardMaterial({color:0x1f4e79,roughness:.6});
+for(let i=0;i<5;i++){ const y=i*1.6, d=2.5;
+  [[147+i*d,1],[13-i*d,-1]].forEach(([zEdge])=>{ for(let c=0;c<3;c++){ const cx=4.5+c*98.5+47;
+    box(86,1.6,d,cx,y,zEdge+d/2,i%2?bleachMat:bleachSeat); } }); }
+// scoreboards
+function scoreTex(){ return tex(24,10,12,(g,s)=>{ g.fillStyle='#0b0f10'; g.fillRect(0,0,24*s,10*s);
+  g.fillStyle='#ff7a3d'; g.font=`700 ${4.2*s}px "IBM Plex Mono", monospace`; g.textAlign='center'; g.textBaseline='middle';
+  g.fillText('42',6*s,6*s); g.fillText('38',18*s,6*s); g.fillStyle='#ffd23f'; g.font=`700 ${2*s}px Archivo, sans-serif`;
+  g.fillText('HOME',6*s,2*s); g.fillText('GUEST',18*s,2*s); g.fillStyle='#e8efec'; g.fillText('2ND',12*s,6*s); }); }
+const sbTex=scoreTex(), sbMat=new THREE.MeshBasicMaterial({map:sbTex});
+for(let c=0;c<3;c++){ const cx=4.5+c*98.5+47;
+  const a=new THREE.Mesh(new THREE.PlaneGeometry(14,5.8),sbMat); a.position.set(cx,21,1.2); scene.add(a);
+  const b=new THREE.Mesh(new THREE.PlaneGeometry(14,5.8),sbMat); b.position.set(cx,21,158.8); b.rotation.y=Math.PI; scene.add(b); }
+// center-hung scoreboard in the arena
+(function(){ const g=new THREE.Group(); const core=new THREE.Mesh(new THREE.BoxGeometry(16,9,16),new THREE.MeshStandardMaterial({color:0x111416})); g.add(core);
+  [[0,8.05,0],[Math.PI/2,0,8.05],[Math.PI,-8.05,0],[-Math.PI/2,0,-8.05]].forEach(([ry,x,z])=>{ const f=new THREE.Mesh(new THREE.PlaneGeometry(15,7.5),sbMat); f.rotation.y=ry+Math.PI/2; f.position.set(x,0,z); g.add(f); });
+  const cable=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,12,6),steel); cable.position.y=10.5; g.add(cable);
+  g.position.set(370,33,80); scene.add(g); })();
+// warm-up gym wall sign
+(function(){ const t=tex(60,10,10,(g,s)=>{ g.fillStyle='#14201c'; g.fillRect(0,0,60*s,10*s); g.font=`800 ${4.6*s}px Archivo, sans-serif`; g.textAlign='center'; g.textBaseline='middle';
+    g.fillStyle='#ffffff'; g.fillText('12 SPORTS · ONE BUILDING',30*s,5.3*s); });
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(36,6),new THREE.MeshBasicMaterial({map:t})); m.position.set(62.5,19,-128.4); scene.add(m); })();
+// wall graphic in the court hall
+(function(){ const t=tex(120,10,10,(g,s)=>{ g.fillStyle='#14201c'; g.fillRect(0,0,120*s,10*s); g.font=`800 ${6.4*s}px Archivo, sans-serif`; g.textAlign='center'; g.textBaseline='middle';
+    g.fillStyle='#ffffff'; g.fillText('PLAY HERE. STAY HERE. FAYETTEVILLE.',60*s,5.3*s); });
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(96,8),new THREE.MeshBasicMaterial({map:t})); m.position.set(1.2,22,80); m.rotation.y=Math.PI/2; scene.add(m); })();
+// ceiling light panels (shown with the roof on)
+const lightMat=basic(0xfdfcf6);
+[[0,0,300,160,TRACK_Y+1.6],[300,-10,440,170,48.5],[0,-130,125,-10,26.5],[150,170,440,200,32.5]].forEach(([x0,z0,x1,z1,y])=>{
+  for(let x=x0+15;x<x1-5;x+=25) for(let z=z0+15;z<z1-5;z+=25){ const f=new THREE.Mesh(new THREE.BoxGeometry(5,0.4,2),lightMat); f.position.set(x,y,z); fixturesGroup.add(f); } });
+fixturesGroup.visible=false; window.__fx=fixturesGroup;
+
+/* ---------- Outdoor turf field (football / soccer / lacrosse) ---------- */
+const FX0=560, FZ0=-170, FW=240, FL=380;
+function turf(g,s){ for(let y=0;y<FL;y+=15){ g.fillStyle=(y/15)%2?'#3f8f4a':'#3a8644'; g.fillRect(0,y*s,FW*s,15*s); } }
+function fLine(g,s,x0,y0,x1,y1){ g.beginPath(); g.moveTo(x0*s,y0*s); g.lineTo(x1*s,y1*s); g.stroke(); }
+const fieldTex={
+  football: tex(FW,FL,4,(g,s)=>{ turf(g,s); g.strokeStyle='#fff'; g.lineWidth=0.6*s;
+    g.fillStyle='#1f4e79'; g.fillRect(40*s,10*s,160*s,30*s); g.fillStyle='#d9480f'; g.fillRect(40*s,340*s,160*s,30*s);
+    g.strokeRect(40*s,10*s,160*s,360*s);
+    for(let y=40;y<=340;y+=15){ g.lineWidth=(y===190?1:0.6)*s; fLine(g,s,40,y,200,y); }
+    g.lineWidth=0.4*s; for(let y=40;y<340;y+=3){ fLine(g,s,98,y,100,y); fLine(g,s,140,y,142,y); fLine(g,s,40,y,42,y); fLine(g,s,198,y,200,y); }
+    g.fillStyle='#fff'; g.font=`700 ${6*s}px Archivo, sans-serif`; g.textAlign='center'; g.textBaseline='middle';
+    [10,20,30,40,50,40,30,20,10].forEach((n,i)=>{ const y=70+i*30; [[58,Math.PI/2],[182,-Math.PI/2]].forEach(([x,r])=>{ g.save(); g.translate(x*s,y*s); g.rotate(r); g.fillText(String(n),0,0); g.restore(); }); });
+    g.font=`800 ${9*s}px Archivo, sans-serif`; g.fillText('FAYETTEVILLE',120*s,25*s); g.fillText('FAYETTEVILLE',120*s,355*s); }),
+  soccer: tex(FW,FL,4,(g,s)=>{ turf(g,s); g.strokeStyle='#fff'; g.lineWidth=0.6*s;
+    const x0=15,y0=25,w=210,l=330,cx=120,cy=190; g.strokeRect(x0*s,y0*s,w*s,l*s); fLine(g,s,x0,cy,x0+w,cy);
+    g.beginPath(); g.arc(cx*s,cy*s,30*s,0,Math.PI*2); g.stroke();
+    [[y0,1],[y0+l,-1]].forEach(([gy,d])=>{ g.strokeRect((cx-66)*s,Math.min(gy,gy+54*d)*s,132*s,54*s); g.strokeRect((cx-30)*s,Math.min(gy,gy+18*d)*s,60*s,18*s);
+      g.beginPath(); g.arc(cx*s,(gy+36*d)*s,30*s,d>0?0.2*Math.PI:1.2*Math.PI,d>0?0.8*Math.PI:1.8*Math.PI); g.stroke();
+      g.fillStyle='#fff'; g.beginPath(); g.arc(cx*s,(gy+36*d)*s,0.8*s,0,Math.PI*2); g.fill(); });
+    [[x0,y0,0],[x0+w,y0,0.5],[x0,y0+l,1.5],[x0+w,y0+l,1]].forEach(([x,y,a])=>{ g.beginPath(); g.arc(x*s,y*s,3*s,a*Math.PI,(a+0.5)*Math.PI); g.stroke(); }); }),
+  lacrosse: tex(FW,FL,4,(g,s)=>{ turf(g,s); g.strokeStyle='#ffd23f'; g.lineWidth=0.6*s;
+    const x0=30,y0=25,w=180,l=330,cx=120,cy=190; g.strokeRect(x0*s,y0*s,w*s,l*s); fLine(g,s,x0,cy,x0+w,cy);
+    [130,250].forEach(y=>fLine(g,s,x0,y,x0+w,y));
+    [[y0,130],[250,y0+l]].forEach(([a,b])=>{ fLine(g,s,60,a,60,b); fLine(g,s,180,a,180,b); });
+    fLine(g,s,60,160,60,220); fLine(g,s,180,160,180,220);
+    [70,310].forEach(y=>{ g.beginPath(); g.arc(cx*s,y*s,9*s,0,Math.PI*2); g.stroke(); });
+    fLine(g,s,cx-1.5,cy-1.5,cx+1.5,cy+1.5); fLine(g,s,cx+1.5,cy-1.5,cx-1.5,cy+1.5); })
+};
+const fieldFloor=floorPlane(FX0,FZ0,FX0+FW,FZ0+FL,0.15,fieldTex.football);
+const wz=y=>FZ0+y, wx=x=>FX0+x;
+const goalGroups={football:new THREE.Group(),soccer:new THREE.Group(),lacrosse:new THREE.Group()};
+Object.values(goalGroups).forEach(gr=>scene.add(gr));
+(function goals(){
+  const yel=new THREE.MeshStandardMaterial({color:0xf2c230,roughness:.4}), wht=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.4}), org=new THREE.MeshStandardMaterial({color:0xd9480f,roughness:.4});
+  const net=new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false});
+  const bar=(gr,m,w,h,d,x,y,z)=>{ const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m); o.position.set(x,y,z); o.castShadow=true; gr.add(o); };
+  [[10,-1],[370,1]].forEach(([y,d])=>{ const z=wz(y), cx=wx(120), gr=goalGroups.football;
+    bar(gr,yel,0.8,10,0.8,cx,5,z+d*3); bar(gr,yel,0.8,0.8,3.5,cx,10,z+d*1.3); bar(gr,yel,18.5,0.6,0.6,cx,10,z);
+    bar(gr,yel,0.5,20,0.5,cx-9.25,20,z); bar(gr,yel,0.5,20,0.5,cx+9.25,20,z); });
+  [[25,-1],[355,1]].forEach(([y,d])=>{ const z=wz(y), cx=wx(120), gr=goalGroups.soccer;
+    bar(gr,wht,0.4,8,0.4,cx-12,4,z); bar(gr,wht,0.4,8,0.4,cx+12,4,z); bar(gr,wht,24.4,0.4,0.4,cx,8,z);
+    bar(gr,net,24,8,0.05,cx,4,z+d*6); bar(gr,net,24,0.05,6,cx,8,z+d*3); bar(gr,net,0.05,8,6,cx-12,4,z+d*3); bar(gr,net,0.05,8,6,cx+12,4,z+d*3); });
+  [[70,-1],[310,1]].forEach(([y,d])=>{ const z=wz(y), cx=wx(120), gr=goalGroups.lacrosse;
+    bar(gr,org,0.25,6,0.25,cx-3,3,z); bar(gr,org,0.25,6,0.25,cx+3,3,z); bar(gr,org,6.25,0.25,0.25,cx,6,z);
+    const pyr=new THREE.Mesh(new THREE.ConeGeometry(4.2,7,4,1,true),net); pyr.rotation.x=d*Math.PI/2; pyr.rotation.y=Math.PI/4; pyr.position.set(cx,3,z+d*3.5); gr.add(pyr); });
+  goalGroups.soccer.visible=false; goalGroups.lacrosse.visible=false;
+})();
+// home-side bleachers (~1,500 seats) + press box
+for(let i=0;i<10;i++){ box(3,2,240,557-i*3,i*2,20,i%2?bleachMat:bleachSeat); }
+box(10,12,70,524,20,20,new THREE.MeshStandardMaterial({color:0x2d3a46}));
+box(10.2,4,66,524,25,20,new THREE.MeshStandardMaterial({color:0x9cc3d5,roughness:.1}));
+// light poles
+[[546,-130],[546,20],[546,170],[812,-130],[812,20],[812,170]].forEach(([x,z])=>{
+  const p=new THREE.Mesh(new THREE.CylinderGeometry(0.9,1.2,80,8),steel); p.position.set(x,40,z); p.castShadow=true; scene.add(p);
+  const h=new THREE.Mesh(new THREE.BoxGeometry(3,6,14),new THREE.MeshStandardMaterial({color:0x3a4744})); h.position.set(x,80,z); scene.add(h);
+  const lens=new THREE.Mesh(new THREE.PlaneGeometry(13,5),basic(0xfdfcf6)); lens.position.set(x+(x<680?1.6:-1.6),80,z); lens.rotation.y=x<680?Math.PI/2:-Math.PI/2; scene.add(lens); });
+// end-zone scoreboard
+(function(){ const b=new THREE.Mesh(new THREE.PlaneGeometry(30,12.4),sbMat); b.position.set(wx(120),26,FZ0-6); scene.add(b);
+  const back=new THREE.Mesh(new THREE.BoxGeometry(31,13.4,1.5),new THREE.MeshStandardMaterial({color:0x111416})); back.position.set(wx(120),26,FZ0-6.9); scene.add(back);
+  [-10,10].forEach(dx=>{ const leg=new THREE.Mesh(new THREE.BoxGeometry(1.2,20,1.2),steel); leg.position.set(wx(120)+dx,10,FZ0-7); scene.add(leg); }); })();
+// walkway from the drive to the stands
+floorPlane(520,-120,528,160,0.05,null,0xd9d3c4);
+
+/* ---------- Pick boxes + outlines ---------- */
+const pickMat=new THREE.MeshBasicMaterial({visible:false});
+const pickables=[]; const outlines={};
+SPACES.forEach(sp=>{ const [x0,z0,x1,z1]=sp.box;
+  const p=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,sp.h,z1-z0),pickMat); p.position.set((x0+x1)/2,sp.h/2,(z0+z1)/2); p.userData.id=sp.id; scene.add(p); pickables.push(p);
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(x1-x0+4,1,z1-z0+4)),new THREE.LineBasicMaterial({color:0xd9480f}));
+  e.position.set((x0+x1)/2,0.8,(z0+z1)/2); e.visible=false; scene.add(e); outlines[sp.id]=e; });
+
+/* ---------- Labels ---------- */
+const labelsEl=$('#labels'); const labelEls={};
+SPACES.forEach(sp=>{ const b=document.createElement('button'); b.type='button'; b.className='lbl'+(sp.minor?' minor':'');
+  b.innerHTML=sp.short+(sp.sqft?`<small>${sp.sqft.toLocaleString()} sq ft</small>`:'');
+  b.addEventListener('click',e=>{ e.stopPropagation(); stopTour(); select(sp.id,true); });
+  labelsEl.appendChild(b); labelEls[sp.id]=b; });
+const v3=new THREE.Vector3();
+function placeLabels(){ const w=stage.clientWidth,h=stage.clientHeight;
+  SPACES.forEach(sp=>{ const el=labelEls[sp.id]; v3.set(...sp.anchor); if(roofOn) v3.y=sp.h+6; v3.project(camera);
+    if(v3.z>1){ el.style.opacity=0; return; } el.style.opacity=1;
+    el.style.left=((v3.x+1)/2*w)+'px'; el.style.top=((1-v3.y)/2*h)+'px'; }); }
+
+/* ---------- Inspector ---------- */
+const inspector=$('#inspector'); let current='hall';
+function renderInspector(){ const sp=SPACES.find(s=>s.id===current);
+  inspector.innerHTML=`<div class="eyebrow">${sp.eyebrow||(sp.sqft?'Space':'Site requirement')}</div>
+    <h2>${sp.name}</h2><div class="dims">${sp.sqft?sp.sqft.toLocaleString()+' sq ft · ':''}${sp.dims}</div>
+    <h3>Why it's here: what the RFPs ask for</h3><ul>${sp.needs.map(n=>`<li>${n}</li>`).join('')}</ul>
+    ${sp.gap?`<div class="gap">${sp.gap}</div>`:''}
+    <div class="spaces" role="group" aria-label="Jump to a space">${SPACES.map(s=>`<button type="button" data-id="${s.id}" aria-pressed="${s.id===current}">${s.short}</button>`).join('')}</div>`;
+  inspector.querySelectorAll('.spaces button').forEach(b=>b.addEventListener('click',()=>{ stopTour(); select(b.dataset.id,true); })); }
+const INSIDE={
+  hall: {pos:[12,9,140], target:[150,9,62]},
+  arena:{pos:[314,21,158], target:[370,5,80]},
+  warm: {pos:[10,6,-18], target:[62,9,-100]},
+  lobby:{pos:[432,6,186], target:[200,8,184]},
+  field:{pos:[534,27,-50], target:[700,3,60]}
+};
+let inside=false;
+const insideBtn=$('#insideBtn');
+function enterInside(id){ id=INSIDE[id]?id:'hall'; inside=true; stopTour(); setOrbit(false); document.body.classList.add('inside');
+  toggleRoof(true); controls.minDistance=0.5; controls.maxPolarAngle=Math.PI*0.9;
+  insideBtn.setAttribute('aria-pressed','true'); insideBtn.textContent='Step outside';
+  Object.values(outlines).forEach(o=>o.visible=false); current=id; renderInspector(); flyTo(INSIDE[id],2200); }
+function exitInside(){ inside=false; document.body.classList.remove('inside'); controls.minDistance=60; controls.maxPolarAngle=Math.PI*0.47;
+  insideBtn.setAttribute('aria-pressed','false'); insideBtn.textContent='Step inside'; toggleRoof(false); }
+function select(id,fly){ current=id; Object.entries(outlines).forEach(([k,o])=>o.visible=!inside&&k===id);
+  Object.entries(labelEls).forEach(([k,el])=>el.classList.toggle('on',k===id));
+  renderInspector(); if(fly){ const sp=SPACES.find(s=>s.id===id);
+    if(inside&&INSIDE[id]) flyTo(INSIDE[id],1800); else { if(inside) exitInside(); flyTo(sp.view); } } }
+
+/* ---------- Camera flights ---------- */
+let flight=null;
+function flyTo(view,dur){ const from={p:camera.position.clone(),t:controls.target.clone()};
+  if(reduceMotion){ camera.position.set(...view.pos); controls.target.set(...view.target); return; }
+  flight={from,to:{p:new THREE.Vector3(...view.pos),t:new THREE.Vector3(...view.target)},t0:performance.now(),dur:dur||1700}; }
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function stepFlight(now){ if(!flight) return; let k=Math.min(1,(now-flight.t0)/flight.dur); const e=ease(k);
+  camera.position.lerpVectors(flight.from.p,flight.to.p,e); controls.target.lerpVectors(flight.from.t,flight.to.t,e);
+  if(k>=1) flight=null; }
+controls.addEventListener('start',()=>{ flight=null; stopTour(); });
+
+/* ---------- Tour ---------- */
+let tourTimer=null, tourIdx=0; const tourBtn=$('#tourBtn');
+function startTour(){ if(inside) exitInside(); tourIdx=0; tourBtn.setAttribute('aria-pressed','true'); setOrbit(false);
+  const step=()=>{ select(SPACES[tourIdx].id,true); tourIdx=(tourIdx+1)%SPACES.length; };
+  step(); tourTimer=setInterval(step,5200); }
+function stopTour(){ if(tourTimer){ clearInterval(tourTimer); tourTimer=null; } tourBtn.setAttribute('aria-pressed','false'); }
+tourBtn.addEventListener('click',()=> tourTimer?stopTour():startTour());
+
+/* ---------- Controls wiring ---------- */
+function seg(id,attr,fn){ const el=$(id); el.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+  el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); fn(b.dataset[attr]); }); }
+seg('#floorSeg','floor',v=>{ hallFloor.material.map=hallTex[v]; hallFloor.material.needsUpdate=true; floorMode=v; buildDividers(v); hoopsGroup.visible=v==='bb'; netsGroup.visible=v==='vb'; if(roofOn&&!inside) toggleRoof(false); select('hall',true); });
+seg('#fieldSeg','field',v=>{ fieldFloor.material.map=fieldTex[v]; fieldFloor.material.needsUpdate=true;
+  Object.entries(goalGroups).forEach(([k,gr])=>gr.visible=k===v); select('field',true); });
+seg('#arenaSeg','arena',v=>{ ring.visible=v==='ring'; if(roofOn&&!inside) toggleRoof(false); select('arena',true); });
+function toggleRoof(on){ roofOn=on; $('#roofBtn').setAttribute('aria-pressed',on); $('#roofBtn').textContent=on?'Cutaway':'Roof on'; applyShell(); }
+$('#divBtn').addEventListener('click',e=>{ const down=dividerTarget===0; dividerTarget=down?1:0;
+  e.currentTarget.setAttribute('aria-pressed',down); e.currentTarget.textContent=down?'Dividers up':'Dividers down';
+  if(down){ stopTour(); setOrbit(false); if(inside){ select('hall',true); return; } if(roofOn) toggleRoof(false); select('hall',false); flyTo({pos:[-70,95,250],target:[150,12,80]}); } });
+insideBtn.addEventListener('click',()=>{ if(inside){ exitInside(); select(current,false); flyTo(DEFAULT_VIEW); } else enterInside(current); });
+$('#roofBtn').addEventListener('click',()=>{ toggleRoof(!roofOn); if(roofOn) flyTo(DEFAULT_VIEW); });
+function setOrbit(on){ if(on&&inside) exitInside(); controls.autoRotate=on && !reduceMotion; $('#orbitBtn').setAttribute('aria-pressed',on); if(on){ stopTour(); flyTo(DEFAULT_VIEW,1200); } }
+$('#orbitBtn').addEventListener('click',()=>setOrbit(!controls.autoRotate));
+$('#labelBtn').addEventListener('click',e=>{ const on=document.body.classList.toggle('hide-labels'); e.currentTarget.setAttribute('aria-pressed',!on); });
+$('#presentBtn').addEventListener('click',()=>{ document.body.classList.add('present'); resize(); });
+$('#exitPresent').addEventListener('click',()=>{ document.body.classList.remove('present'); resize(); });
+addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.body.classList.remove('present'); resize(); } });
+
+// click to select
+const ray=new THREE.Raycaster(), mouse=new THREE.Vector2(); let downAt=null;
+renderer.domElement.addEventListener('pointerdown',e=>downAt=[e.clientX,e.clientY]);
+renderer.domElement.addEventListener('pointerup',e=>{ if(!downAt||Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>5) return;
+  const r=renderer.domElement.getBoundingClientRect(); mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+  ray.setFromCamera(mouse,camera); const hit=ray.intersectObjects(pickables)[0]; if(hit){ stopTour(); select(hit.object.userData.id,false); } });
+
+/* ---------- Theme ---------- */
+const seen=new Set(); scene.traverse(o=>{ const m=o.material; if(m&&m.color&&!m.map&&!seen.has(m)&&m!==groundMat){ seen.add(m); m.color.convertSRGBToLinear(); } });
+function applyTheme(){ scene.background=new THREE.Color(css('--scene-bg')||'#dfe6e2'); groundMat.color.set(css('--scene-ground')||'#c9d6c4').convertSRGBToLinear();
+  scene.fog=new THREE.Fog(scene.background,1400,3200); }
+applyTheme();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
+new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- Loop ---------- */
+let framed=false;
+function resize(){ const w=stage.clientWidth,h=stage.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+  if(!framed){ framed=true; if(w/h<1){ const t=controls.target, k=1.9; camera.position.set(t.x+(camera.position.x-t.x)*k, t.y+(camera.position.y-t.y)*k, t.z+(camera.position.z-t.z)*k); } } }
+new ResizeObserver(resize).observe(stage); resize();
+function loop(now){ stepFlight(now); stepDividers(); controls.update(); renderer.render(scene,camera); placeLabels(); requestAnimationFrame(loop); }
+select('hall',false); requestAnimationFrame(loop);
+})();
+</script>
+
+</body></html>
