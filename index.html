@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bring Your Tournament to Fayetteville – Event Support Estimator (Prototype v9)</title>
+<title>Bring Your Tournament to Fayetteville – Event Support Estimator (Prototype v10)</title>
 <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500&family=Archivo:wdth,wght@125,600..900&family=Rubik:wght@300..900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -165,7 +165,7 @@ input[type=range]{padding:0;background:none;border:0;accent-color:var(--orange)}
 .cgrid .c2{grid-column:span 2}.cgrid .c3{grid-column:span 3}
 @media (max-width:700px){.cgrid{grid-template-columns:1fr}.cgrid .c2,.cgrid .c3{grid-column:auto}}
 .needs{border:0;margin:16px 0 0;padding:0;min-width:0;display:grid;gap:8px}
-.needs legend{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:0;margin-bottom:8px}
+.needs legend{font-size:13.5px;font-weight:500;color:var(--text);padding:0;margin-bottom:8px}
 .chk{display:flex;align-items:flex-start;gap:10px;font-size:14px;font-weight:400;margin:0;cursor:pointer}
 .chk input{width:18px;height:18px;padding:0;margin:2px 0 0;flex:none;accent-color:var(--orange)}
 .msec .msub{font-size:12.5px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted);margin-left:4px}.perk .new{font-size:10.5px;font-weight:700;background:var(--green-bg);color:var(--green);border-radius:3px;padding:1px 5px;margin-left:4px}
@@ -179,7 +179,21 @@ input[type=range]{padding:0;background:none;border:0;accent-color:var(--orange)}
 .season{background:var(--cream);border-radius:8px;padding:12px 14px;font-size:14px;margin-top:6px}
 .apply{display:none;margin-top:18px;background:var(--lav);border-radius:10px;padding:16px}
 .apply.open{display:block}
-.done{display:none;background:var(--green-bg);color:var(--green);border-radius:10px;padding:16px;font-weight:500;margin-top:14px}
+.done{display:none;text-align:center;padding:18px 8px 6px;color:var(--text)}
+.done .tick{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;background:var(--green-bg);color:var(--green);display:grid;place-items:center;font-size:26px;font-weight:800}
+.done .big{display:block;font-family:var(--display);font-stretch:125%;font-weight:900;font-size:22px;color:var(--lake)}
+.done .what{margin-top:6px;font-size:15px}.done .what b{color:var(--orange)}
+.done p{margin:10px auto 0;max-width:440px;font-size:14px;color:var(--muted)}
+.modal.formmode .perks2,.modal.formmode .msec,.modal.formmode .checks,.modal.formmode .more,.modal.formmode .fp,
+.modal.sentmode .perks2,.modal.sentmode .msec,.modal.sentmode .checks,.modal.sentmode .more{display:none}
+.modal.formmode .mhead,.modal.sentmode .mhead{background:none}
+.recap{display:inline-block;font-size:14px;color:var(--muted)}.recap b{color:var(--orange)}
+#editLink{font-size:13.5px;color:var(--lake);font-weight:500;margin-left:4px}
+.apply{background:none!important;padding:4px 0 0!important;margin-top:6px!important}
+.extra{margin-top:14px}
+.extra summary{cursor:pointer;color:var(--orange);font-weight:500;font-size:14px;list-style:none;padding:4px 0}
+.extra summary::-webkit-details-marker{display:none}
+.apply .btn{margin-top:18px}
 .note{font-size:12px;color:var(--muted);margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 /* v9 perks popup */
 .modal{display:flex;flex-direction:column}
@@ -348,26 +362,28 @@ footer .copy a{text-decoration:underline}
       </ul>
 
       <div class="apply" id="apply">
-        <b>Last step — who should Experience Fayetteville contact about your proposal?</b>
-        <div class="hint">Your tournament details below are included with your request.</div>
-        <div class="summary" id="summary"></div>
         <div class="cgrid">
-          <div class="c2"><label for="aName">Your name</label><input id="aName" autocomplete="name"></div>
-          <div class="c2"><label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email"></div>
-          <div class="c2"><label for="aPhone">Phone <span class="opt">(optional)</span></label><input id="aPhone" type="tel" autocomplete="tel"></div>
+          <div class="c3"><label for="aName">Your name</label><input id="aName" autocomplete="name"></div>
+          <div class="c3"><label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email"></div>
           <div class="c3"><label for="aOrg">Organization</label><input id="aOrg" autocomplete="organization"></div>
           <div class="c3"><label for="aEvent">Tournament name</label><input id="aEvent"></div>
-          <div class="c2"><label for="dates">Preferred dates <span class="opt">(optional)</span></label><input id="dates" placeholder="e.g., Mar 5–7, 2027"></div>
-          <div class="c2"><label for="courts">Courts / fields needed <span class="opt">(optional)</span></label><input id="courts" type="number" min="0" placeholder="e.g., 6"></div>
-          <div class="c2"><label for="facility">Facility type</label>
-            <select id="facility">
-              <option>Indoor courts</option><option>Indoor open floor (mats, rings, stage)</option><option>Diamond fields</option><option>Rectangle fields (soccer, football, lacrosse)</option><option>Not sure yet</option>
-            </select></div>
         </div>
+        <details class="extra">
+          <summary>+ Add event details <span class="opt">Optional</span></summary>
+          <div class="cgrid">
+            <div class="c3"><label for="aPhone">Phone</label><input id="aPhone" type="tel" autocomplete="tel"></div>
+            <div class="c3"><label for="dates">Preferred dates</label><input id="dates" placeholder="e.g., Mar 5–7, 2027"></div>
+            <div class="c3"><label for="courts">Courts / fields needed</label><input id="courts" type="number" min="0" placeholder="e.g., 6"></div>
+            <div class="c3"><label for="facility">Facility type</label>
+              <select id="facility">
+                <option>Indoor courts</option><option>Indoor open floor (mats, rings, stage)</option><option>Diamond fields</option><option>Rectangle fields (soccer, football, lacrosse)</option><option>Not sure yet</option>
+              </select></div>
+          </div>
+        </details>
         <fieldset class="needs">
-          <legend>Venue &amp; facility needs (optional)</legend>
+          <legend>Venue needs <span class="opt">Optional</span></legend>
           <label class="chk"><input type="checkbox" id="needVenue"> We need help securing courts or fields in Fayetteville</label>
-          <label class="chk"><input type="checkbox" id="wantComplex"> We would bring a larger event here if Fayetteville had a multi-court / multi-field complex</label>
+          <label class="chk"><input type="checkbox" id="wantComplex"> We'd bring a bigger event here if Fayetteville had a multi-court / multi-field complex</label>
         </fieldset>
         <button class="btn" id="send">Send my request</button>
       </div>
@@ -508,7 +524,7 @@ $('#go').onclick=()=>{
     'Sunday':'Championships, then a team photo at Old Main on the way home.'};
   $('#plan').innerHTML=dayNames.map(d=>`<li><b>${d}</b> ${SHORT[d]}</li>`).join('');
   $('#season').innerHTML='<b>In '+MONTHS[r.month]+':</b> '+G.season.replace(/^(Winter|Spring|Summer|Fall): /,'');
-  $('#apply').classList.remove('open');$('#done').style.display='none';$('#mfoot').style.display='flex';$('.more').open=false;
+  $('#apply').classList.remove('open');$('#done').style.display='none';$('#mfoot').style.display='flex';$('.more').open=false;$('.modal').classList.remove('formmode','sentmode');
   $('#ov').classList.add('open');
 };
 const closeOv=()=>{$('#ov').classList.remove('open')};
@@ -521,8 +537,13 @@ function details(r){
 }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('#claim').onclick=()=>{
-  $('#summary').innerHTML=details(calc()).map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('');
-  $('#apply').classList.add('open');$('#mfoot').style.display='none';$('#apply').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#aName').focus({preventScroll:true}),350);
+  const r=calc();
+  $('.modal').classList.add('formmode');
+  $('#mTitle').textContent='Where should we send your proposal?';
+  $('#mSub').innerHTML=`<span class="recap">${esc(r.sport)} · ${MONTHS[r.month]} · ${r.days} day${r.days>1?'s':''} · ${num(r.teams)} teams · <b>${range(r.base)}</b></span> <a href="#" id="editLink">Edit</a>`;
+  $('#editLink').onclick=e=>{e.preventDefault();closeOv();$('#teams').focus();};
+  $('.modal').scrollTop=0;
+  $('#apply').classList.add('open');$('#mfoot').style.display='none';setTimeout(()=>$('#aName').focus({preventScroll:true}),50);
 };
 $('#send').onclick=()=>{
   const r=calc();
@@ -533,7 +554,11 @@ $('#send').onclick=()=>{
   $('#apply').classList.remove('open');
   $('#done').style.display='block';
   const who=$('#aName').value.trim(), ev=$('#aEvent').value.trim();
-  $('#done').innerHTML=`Thanks${who?', '+esc(who):''}. Your request${ev?' for <b>'+esc(ev)+'</b>':''} and tournament details have been sent to Experience Fayetteville's sports team. Your estimated range of <b>${range(r.base)}</b> uses proposed rates. Experience Fayetteville will review your request, determine any actual funding and approve any incentives.`;
+  $('.modal').classList.replace('formmode','sentmode');
+  $('#mTitle').textContent='Request sent';$('#mSub').textContent='';
+  $('#done').innerHTML=`<div class="tick">✓</div><b class="big">Thanks${who?', '+esc(who):''}!</b>
+    <div class="what">${ev?esc(ev)+' · ':''}Estimated support <b>${range(r.base)}</b></div>
+    <p>Experience Fayetteville's sports team will follow up by email. Final amounts are set by Experience Fayetteville.</p>`;
 };
 
 /* ---- Demo Day: pre-filled example (open with #demo or the footer link) ----
