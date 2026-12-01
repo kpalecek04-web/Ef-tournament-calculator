@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bring Your Tournament to Fayetteville – Event Support Estimator (Prototype v7)</title>
+<title>Bring Your Tournament to Fayetteville – Event Support Estimator (Prototype v8)</title>
 <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500&family=Archivo:wdth,wght@125,600..900&family=Rubik:wght@300..900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -68,7 +68,7 @@ main{max-width:1150px;margin:24px auto 40px;padding:0 16px}
 .steps li.on{color:var(--ink)}
 .steps li.on b{background:var(--orange);color:#fff}
 /* fine-tune */
-.fine{margin-top:16px;border:1px solid var(--line);border-radius:8px;padding:0 14px}
+.fine{margin-top:14px;padding:0}
 .fine summary{cursor:pointer;font-size:14px;font-weight:500;color:var(--orange);padding:10px 0;list-style:none}
 .fine summary::-webkit-details-marker{display:none}
 .fine summary::before{content:"+ ";font-weight:700}
@@ -80,9 +80,9 @@ main{max-width:1150px;margin:24px auto 40px;padding:0 16px}
 .num.pop{animation:pop .45s ease;transform-origin:left center}
 @media (prefers-reduced-motion:reduce){.num.pop{animation:none}}
 /* layout */
-.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:24px;align-items:start}
+.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:8px;align-items:start}
 h2{font-family:var(--display);font-stretch:125%;font-size:24px;margin:0 0 4px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
-h3{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--orange);margin:22px 0 12px;border-bottom:2px solid var(--cream);padding-bottom:6px}
+h3{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--lake);margin:22px 0 12px}
 h3 .opt{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:12px;margin-left:6px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
 .full{grid-column:1/-1}
@@ -107,7 +107,7 @@ input[type=range]{padding:0;background:none;border:0;accent-color:var(--orange)}
 .choice:has(input:checked) b{color:var(--orange)}
 .choice:has(input:focus-visible){outline:2px solid var(--teal);outline-offset:2px}
 @media (max-width:600px){.choices{grid-template-columns:1fr}}
-.noRN{display:flex;gap:10px;align-items:center;background:var(--green-bg);color:var(--green);border-radius:8px;padding:10px 14px;font-size:14px;font-weight:500;margin-top:14px}
+.noRN{color:var(--green);font-size:13.5px;font-weight:500;margin-top:16px}
 /* live panel */
 .livecard{position:sticky;top:112px}
 .amount{background:var(--orange);color:#fff;border-radius:2px;padding:24px;--topo-ink:var(--orange-600)}
@@ -123,9 +123,13 @@ input[type=range]{padding:0;background:none;border:0;accent-color:var(--orange)}
 .expect ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
 .expect li{position:relative;padding-left:24px}
 .expect li::before{content:"✓";position:absolute;left:0;top:0;color:var(--green);font-weight:700}
-.amount .disclaim{font-size:12px;opacity:.9;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.3)}
-.rows{background:#fff;border-radius:2px;padding:12px 18px;margin-top:14px;box-shadow:0 2px 14px rgba(0,0,0,.06)}
-.rows .r{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:7px 0;font-size:14px}
+.amount .disclaim{font-size:12px;opacity:.85;margin-top:12px}
+.rows{background:#fff;border-radius:2px;padding:4px 18px 12px;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.how{margin-top:12px}
+.how summary{cursor:pointer;font-size:13.5px;font-weight:500;color:var(--lake);padding:6px 2px;list-style:none;text-decoration:underline;text-underline-offset:3px}
+.how summary::-webkit-details-marker{display:none}
+.how[open] summary{margin-bottom:6px}
+.rows .r{display:flex;justify-content:space-between;padding:6px 0;font-size:14px}
 .rows .r:last-child{border:0}
 .rows .r.sub{font-size:13px;color:var(--muted);padding:4px 0 4px 12px}
 .rows .r b{font-variant-numeric:tabular-nums}
@@ -144,7 +148,7 @@ input[type=range]{padding:0;background:none;border:0;accent-color:var(--orange)}
 .mstats div{background:var(--cream);border-radius:8px;padding:10px 12px}
 .mstats b{display:block;font-family:var(--display);font-stretch:125%;font-size:19px;font-weight:800;color:var(--lake);font-variant-numeric:tabular-nums}
 .mstats span{font-size:12px;color:var(--muted)}
-.msec{font-size:12.5px;text-transform:uppercase;letter-spacing:1px;color:var(--orange);font-weight:700;margin:20px 0 0}
+.msec{font-size:12.5px;text-transform:uppercase;letter-spacing:1px;color:var(--lake);font-weight:700;margin:20px 0 0}
 .summary{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 18px;background:#fff;border-radius:8px;padding:10px 14px;margin:10px 0 4px;font-size:13.5px}
 .summary div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:4px 0}
 .summary span{color:var(--muted)}
@@ -152,8 +156,8 @@ input[type=range]{padding:0;background:none;border:0;accent-color:var(--orange)}
 .kicker{font-size:12.5px;text-transform:uppercase;letter-spacing:1px;color:var(--orange);font-weight:700}
 .mbody{padding:6px 26px 24px}
 .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 0}
-.perk{border:1px solid var(--line);border-radius:2px;padding:14px;display:flex;flex-direction:column;gap:4px}
-.perk .tag{align-self:flex-start;background:var(--orange);color:#fff;font-weight:700;border-radius:0;padding:3px 8px;font-size:12px;text-transform:uppercase}
+.perk{background:var(--cream);border-radius:2px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.perk .tag{align-self:flex-start;color:var(--orange);font-weight:800;font-size:12px;letter-spacing:.6px;text-transform:uppercase}
 .perk h4{margin:4px 0 0;font-size:16px;color:var(--lake)}
 .perk ul{margin:4px 0 0;padding-left:18px;font-size:13.5px}
 .perk li{margin:2px 0}
@@ -219,12 +223,6 @@ footer .copy a{text-decoration:underline}
 
 
 <main>
-  <ol class="steps" id="steps">
-    <li class="on"><b>1</b>Share Your Event Basics</li>
-    <li class="on"><b>2</b>See Your Ballpark Estimate</li>
-    <li id="step3"><b>3</b>Check Out Perks and Request a Custom Proposal</li>
-  </ol>
-
   <div class="layout">
     <!-- FORM -->
     <div class="card">
@@ -239,7 +237,7 @@ footer .copy a{text-decoration:underline}
             </select></div>
           <div><label for="month">Month</label>
             <select name="month" id="month"></select>
-            <div class="badge" id="monthBadge" hidden>★ Preferred month: January &amp; July events get extra consideration</div></div>
+            <div class="badge" id="monthBadge" hidden>★ Preferred month: +15% support</div></div>
           <div><label for="days">Tournament days</label>
             <select name="days" id="days"><option value="1">1 day</option><option value="2">2 days</option><option value="3" selected>3 days (Fri–Sun)</option><option value="4">4 days</option><option value="5">5+ days</option></select></div>
           <div><label for="teams">Number of teams</label><input id="teams" name="teams" type="number" min="0" value="40"></div>
@@ -251,16 +249,16 @@ footer .copy a{text-decoration:underline}
               <label class="choice"><input type="radio" name="travel" value="80"><b>Travel / Showcase</b><span>75%+ stay overnight</span></label>
             </div>
           </fieldset>
-          <div class="full"><label for="total">Total attendance <span class="opt">players, coaches &amp; fans</span></label><input id="total" name="total" type="number" min="0" placeholder="e.g., 1,200">
-            <div class="hint" id="totalHint"></div></div>
         </div>
+        <div class="hint" id="totalHint" style="margin-top:10px"></div>
 
         <details class="fine" id="fine">
-          <summary>Fine-tune estimate <span class="opt">Optional</span><span class="sub">4 quick settings, no paperwork: repeat event, athletes per team, fans per athlete, out-of-town %</span></summary>
+          <summary>Fine-tune estimate <span class="opt">Optional</span><span class="sub">Know your exact headcount or out-of-town share? Add it here.</span></summary>
           <div class="grid">
             <div><label>Been in Fayetteville before?</label>
               <div class="seg"><label><input type="radio" name="ret" value="new" checked> First time</label><label><input type="radio" name="ret" value="ret"> Returning</label></div>
               <div class="hint">EF prioritizes launching and growing new events; repeat events typically step down over time.</div></div>
+            <div><label for="total">Total attendance <span class="opt">players, coaches &amp; fans</span></label><input id="total" name="total" type="number" min="0" placeholder="e.g., 1,200"><div class="hint">Leave blank and we'll estimate it from your teams.</div></div>
             <div><label for="ath">Athletes per team</label><input id="ath" name="ath" type="number" min="1" value="10"></div>
             <div><label for="fans">Family &amp; fans per athlete</label><input id="fans" name="fans" type="number" min="0" step="0.5" value="2"><div class="hint">Youth events: usually 1.5–2.5</div></div>
             <div><label for="away">Exact out-of-town share: <span class="rangeval" id="awayV">50%</span></label>
@@ -269,16 +267,7 @@ footer .copy a{text-decoration:underline}
           </div>
         </details>
 
-        <h3>Dates &amp; venue <span class="opt">Optional, helps us plan</span></h3>
-        <div class="grid3">
-          <div><label for="dates">Preferred dates</label><input id="dates" name="dates" placeholder="e.g., Mar 5–7, 2027"></div>
-          <div><label for="courts">Courts / fields</label><input id="courts" name="courts" type="number" min="0" placeholder="e.g., 6"></div>
-          <div><label for="facility">Facility type</label>
-            <select id="facility" name="facility">
-              <option>Indoor courts</option><option>Indoor open floor (mats, rings, stage)</option><option>Diamond fields</option><option>Rectangle fields (soccer, football, lacrosse)</option><option>Not sure yet</option>
-            </select></div>
-        </div>
-        <div class="noRN">✔ That's it. We estimate hotel stays for you — no room blocks or pickup reports required.</div>
+        <div class="noRN">✔ That's it. We estimate hotel stays for you. No room blocks or pickup reports.</div>
       </form>
     </div>
 
@@ -288,10 +277,11 @@ footer .copy a{text-decoration:underline}
         <div class="lbl">Your Estimated Event Support</div>
         <div class="num" id="amt">$0</div>
         <p class="policy" id="policy"></p>
-        <p>Events in preferred months (January &amp; July), first-time tournaments and events with co-sponsors usually land toward the top of this range.</p>
         <p id="basis"></p>
-        <div class="disclaim">Estimated range only, not a binding commitment. Experience Fayetteville determines and approves actual sponsorship amounts.</div>
+        <div class="disclaim">Estimate only. Experience Fayetteville approves final amounts.</div>
       </div>
+      <details class="how">
+        <summary>See how we got this</summary>
       <div class="rows">
         <div class="r"><span>People coming</span><b id="ppl">0</b></div>
         <div class="r"><span>Out-of-town visitors</span><b id="vis">0</b></div>
@@ -302,8 +292,10 @@ footer .copy a{text-decoration:underline}
         <div class="r sub"><span>Local transportation &amp; fuel</span><b id="cTransport">$0</b></div>
         <div class="r sub"><span>Recreation &amp; entertainment</span><b id="cRecreation">$0</b></div>
         <div class="r"><span>Est. spending in Fayetteville</span><b id="spend" style="color:var(--orange)">$0</b></div>
+        <div class="r"><span>Proposed support (10% of spending)</span><b id="supp">$0</b></div>
       </div>
-      <button class="btn" id="go">See my event support + team perks ▸</button>
+      </details>
+      <button class="btn" id="go">See team perks + next steps ▸</button>
     </div>
   </div>
 </main>
@@ -318,11 +310,6 @@ footer .copy a{text-decoration:underline}
       <button class="x" id="close" aria-label="Close">×</button>
     </div>
     <div class="mbody">
-      <div class="mstats">
-        <div><b id="mAmt">$0</b><span>estimated event support</span></div>
-        <div><b id="mVis">0</b><span>out-of-town visitors</span></div>
-        <div><b id="mRn">0</b><span>est. hotel room nights</span></div>
-      </div>
       <div class="msec">Team perks <span class="msub">• Yours once your event is confirmed</span></div>
       <div class="perks">
         <div class="perk"><span class="tag">FREE APPETIZER</span><h4>Team Table Perk</h4>
@@ -337,8 +324,7 @@ footer .copy a{text-decoration:underline}
       </div>
 
       <div class="msec">Custom weekend guide for your families</div>
-      <div class="hint" style="font-size:13.5px;margin-top:4px">EF builds a custom, shareable weekend itinerary for your exact tournament dates—featuring Razorback games, local events, and family attractions.</div>
-      <div class="tabs" id="tabs"></div>
+      <div class="hint" style="font-size:13.5px;margin-top:4px">EF builds a shareable plan for your exact dates: Hogs games, local events and family stops. Here's a sample.</div>
       <ul class="plan" id="plan"></ul>
       <div class="season" id="season"></div>
 
@@ -361,6 +347,12 @@ footer .copy a{text-decoration:underline}
           <div class="c2"><label for="aPhone">Phone <span class="opt">(optional)</span></label><input id="aPhone" type="tel" autocomplete="tel"></div>
           <div class="c3"><label for="aOrg">Organization</label><input id="aOrg" autocomplete="organization"></div>
           <div class="c3"><label for="aEvent">Tournament name</label><input id="aEvent"></div>
+          <div class="c2"><label for="dates">Preferred dates <span class="opt">(optional)</span></label><input id="dates" placeholder="e.g., Mar 5–7, 2027"></div>
+          <div class="c2"><label for="courts">Courts / fields needed <span class="opt">(optional)</span></label><input id="courts" type="number" min="0" placeholder="e.g., 6"></div>
+          <div class="c2"><label for="facility">Facility type</label>
+            <select id="facility">
+              <option>Indoor courts</option><option>Indoor open floor (mats, rings, stage)</option><option>Diamond fields</option><option>Rectangle fields (soccer, football, lacrosse)</option><option>Not sure yet</option>
+            </select></div>
         </div>
         <fieldset class="needs">
           <legend>Venue &amp; facility needs (optional)</legend>
@@ -428,7 +420,7 @@ function calc(){
   if(f.elements.ret.value==='ret'){base*=REPEAT_STEP;notes.push('−15% repeat-event step-down')}
   if(base>CAP)notes.push('Capped at the proposed $'+CAP.toLocaleString()+' maximum');
   base=Math.min(CAP,base);
-  const dates=f.elements.dates.value.trim(), courts=v('courts'), facility=f.elements.facility.value;
+  const dates=$('#dates').value.trim(), courts=parseFloat($('#courts').value)||0, facility=$('#facility').value;
   return {sport,days,nights,month,teams,ppl,vis,rn,base,spend,cat,vdays,notes,dates,courts,facility};
 }
 /* Headline shows a ±20% range, each end rounded to the nearest $100 */
@@ -440,10 +432,11 @@ function render(){
   $('#awayV').textContent=f.elements.away.value+'%';
   const amt=range(r.base), el=$('#amt');
   if(amt!==lastAmt){ el.textContent=amt; if(lastAmt!==null){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } lastAmt=amt; }
-  $('#policy').textContent=r.vis?`About 10% of the ${money(r.spend)} your ~${num(r.vis)} out-of-town visitors are estimated to spend here (Destinations International Event Impact Calculator method).`:'Enter your teams or attendance to see your estimate.';
+  $('#policy').textContent=r.vis?`About 10% of the ${money(r.spend)} your visitors will spend in Fayetteville.`:'Enter your number of teams to see your estimate.';
+  $('#supp').textContent=money(r.base);
   $('#basis').textContent=r.notes.join(' · ');$('#basis').hidden=!r.notes.length;
   $('#monthBadge').hidden=!PREFERRED.includes(r.month);
-  $('#totalHint').textContent=f.elements.total.value?'Using your total attendance.':r.teams>0?`Auto-estimated at ~${num(r.ppl)} people based on ${num(r.teams)} teams.`:'Enter your number of teams and we\'ll estimate attendance.';
+  $('#totalHint').textContent=f.elements.total.value?`Using your total attendance of ${num(r.ppl)}.`:r.teams>0?`About ${num(r.ppl)} players, coaches and fans.`:'';
   $('#ppl').textContent=num(r.ppl);$('#vis').textContent=num(r.vis);$('#rn').textContent=num(r.rn);$('#spend').textContent=money(r.spend);
   [['cLodging','lodging'],['cFood','food'],['cRetail','retail'],['cTransport','transport'],['cRecreation','recreation']].forEach(([id,k])=>$('#'+id).textContent=money(r.cat[k]));
   return r;
@@ -457,7 +450,7 @@ const syncTravel=e=>{
 f.addEventListener('input',e=>{syncTravel(e);render()});
 f.addEventListener('change',e=>{if(e.target.name==='travel'){syncTravel(e);render()}});
 const FAC={Baseball:'Diamond fields',Softball:'Diamond fields',Soccer:'Rectangle fields (soccer, football, lacrosse)',Lacrosse:'Rectangle fields (soccer, football, lacrosse)',Football:'Rectangle fields (soccer, football, lacrosse)','Cheer / Dance':'Indoor open floor (mats, rings, stage)',Wrestling:'Indoor open floor (mats, rings, stage)','Boxing / Martial arts':'Indoor open floor (mats, rings, stage)',Other:'Not sure yet'};
-f.elements.sport.addEventListener('change',()=>{const s=f.elements.sport.value;f.elements.ath.value=ATH[s]||10;f.elements.facility.value=FAC[s]||'Indoor courts';render()});
+f.elements.sport.addEventListener('change',()=>{const s=f.elements.sport.value;f.elements.ath.value=ATH[s]||10;$('#facility').value=FAC[s]||'Indoor courts';render()});
 
 /* ---- Weekend guide content ---- */
 // Itinerary wording follows the facility (auto-set from the sport, but the director can override it)
@@ -479,32 +472,25 @@ function guide(r){
   return {days,season:seasonal[r.month]};
 }
 let G=null;
-function showTab(name){
-  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===name));
-  $('#plan').innerHTML=G.days[name].map(s=>`<li><span class="when">${s[0]}</span><br>${s[1]}</li>`).join('');
-}
 $('#go').onclick=()=>{
   const r=render();
   G=guide(r);
-  $('#mTitle').textContent=`Your Estimate and Team Perks`;
-  $('#mSub').textContent='Here’s your estimated support, plus the perks your teams get once your event is confirmed.';
-  $('#mAmt').textContent=range(r.base);$('#mVis').textContent=num(r.vis);$('#mRn').textContent=num(r.rn);
-  const tabNames=r.days>=3?['Friday night','Saturday','Sunday']:r.days===2?['Saturday','Sunday']:['Saturday'];
-  $('#tabs').innerHTML=tabNames.map(t=>`<button data-t="${t}">${t}</button>`).join('');
-  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
-  showTab(tabNames[0]);
+  $('#mTitle').textContent=`Your team perks`;
+  $('#mSub').innerHTML=`Estimated support: <b style="color:var(--orange)">${range(r.base)}</b>. Plus these perks once your event is confirmed.`;
+    const dayNames=r.days>=3?['Friday night','Saturday','Sunday']:r.days===2?['Saturday','Sunday']:['Saturday'];
+  // one short line per day instead of tabs
+  $('#plan').innerHTML=dayNames.map(d=>`<li><span class="when">${d}</span><br>${G.days[d].map(x=>x[1]).slice(0,2).join(' ')}</li>`).join('');
   $('#season').innerHTML='<b>Sample '+MONTHS[r.month]+' Highlights:</b> '+G.season;
   $('#apply').classList.remove('open');$('#done').style.display='none';$('#claim').style.display='block';
-  $('#ov').classList.add('open');$('#step3').classList.add('on');
+  $('#ov').classList.add('open');
 };
-const closeOv=()=>{$('#ov').classList.remove('open');$('#step3').classList.remove('on')};
+const closeOv=()=>{$('#ov').classList.remove('open')};
 $('#close').onclick=closeOv;
 $('#ov').onclick=e=>{if(e.target.id==='ov')closeOv()};
 /* ---- Request: tournament details travel with the contact info ---- */
 function details(r){
-  return [['Sport',r.sport],['Month',MONTHS[r.month]],['Preferred dates',r.dates||'Not given'],['Days',r.days],
-    ['Teams',num(r.teams)],['Out-of-town share',f.elements.away.value+'%'],['People coming',num(r.ppl)],['Out-of-town visitors',num(r.vis)],['Est. room nights',num(r.rn)],
-    ['Courts / fields',r.courts?num(r.courts):'Not given'],['Facility',r.facility],['Estimated support range',range(r.base)]];
+  return [['Sport',r.sport],['Month',MONTHS[r.month]],['Days',r.days],['Teams',num(r.teams)],
+    ['Out-of-town share',f.elements.away.value+'%'],['Est. room nights',num(r.rn)],['Estimated support range',range(r.base)]];
 }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('#claim').onclick=()=>{
@@ -514,7 +500,7 @@ $('#claim').onclick=()=>{
 $('#send').onclick=()=>{
   const r=calc();
   const request={contact:{name:$('#aName').value,email:$('#aEmail').value,phone:$('#aPhone').value.trim()||null,organization:$('#aOrg').value,tournament:$('#aEvent').value},
-    tournament:Object.fromEntries(details(r)),
+    tournament:Object.assign(Object.fromEntries(details(r)),{'Preferred dates':r.dates||'Not given','Courts / fields':r.courts?num(r.courts):'Not given','Facility':r.facility}),
     venueNeeds:{needHelpSecuringVenue:$('#needVenue').checked,wouldGrowWithComplex:$('#wantComplex').checked}};
   window.lastRequest=request; // prototype only: nothing is sent or stored
   $('#apply').classList.remove('open');
@@ -529,7 +515,7 @@ function loadDemo(){
   const set=(n,v)=>{f.elements[n].value=v};
   set('sport','Baseball'); set('month','5'); set('days','3'); set('teams',''); set('total','');
   set('ath','13'); set('fans','2'); set('away','50'); syncTravel();
-  set('dates','Jun 4–6, 2027'); set('courts','8'); set('facility','Diamond fields');
+  $('#dates').value='Jun 4–6, 2027'; $('#courts').value='8'; $('#facility').value='Diamond fields';
   $('#aName').value='Demo Director'; $('#aEmail').value='director@example.com';
   $('#aOrg').value='Demo Baseball Club'; $('#aEvent').value='Summer Baseball Classic';
   closeOv(); render(); $('#teams').focus();
