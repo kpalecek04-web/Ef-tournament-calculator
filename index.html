@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bring Your Tournament to Fayetteville – Event Support Estimator (Prototype v8)</title>
+<title>Bring Your Tournament to Fayetteville – Event Support Estimator (Prototype v9)</title>
 <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500&family=Archivo:wdth,wght@125,600..900&family=Rubik:wght@300..900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -181,6 +181,30 @@ input[type=range]{padding:0;background:none;border:0;accent-color:var(--orange)}
 .apply.open{display:block}
 .done{display:none;background:var(--green-bg);color:var(--green);border-radius:10px;padding:16px;font-weight:500;margin-top:14px}
 .note{font-size:12px;color:var(--muted);margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+/* v9 perks popup */
+.modal{display:flex;flex-direction:column}
+.modal .mbody{flex:1}
+.perks2{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.perks2 li{background:var(--cream);padding:14px 16px;font-size:15.5px;line-height:1.35}
+.perks2 .deal{font-family:var(--display);font-stretch:125%;font-weight:800;color:var(--orange);font-size:16px}
+.perks2 .where{display:block;font-size:13.5px;color:var(--muted);margin-top:4px}
+.checks{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size:15px}
+.checks li{position:relative;padding-left:26px}
+.checks li::before{content:"✓";position:absolute;left:2px;top:0;color:var(--green);font-weight:800}
+.more{margin-top:20px;border-top:1px solid var(--line);padding-top:6px}
+.more summary,.fpd summary{cursor:pointer;color:var(--lake);font-weight:500;font-size:14px;padding:8px 0;text-decoration:underline;text-underline-offset:3px;list-style:none}
+.more summary::-webkit-details-marker,.fpd summary::-webkit-details-marker{display:none}
+.days{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14.5px}
+.days b{color:var(--lake);margin-right:4px}
+.more .season{margin-top:10px;border-radius:0}
+.fp{font-size:12px;color:var(--muted);margin:16px 0 0}
+.fpd{display:inline}.fpd summary{display:inline;font-size:12px;padding:0}
+.fpd[open] span{display:block;margin-top:6px}
+.mfoot{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(16,48,71,.08);padding:12px 26px}
+.mfoot .est span{display:block;font-size:12px;color:var(--muted)}
+.mfoot .est b{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:20px;color:var(--orange);white-space:nowrap}
+.mfoot .btn{width:auto;margin:0;flex:none}
+@media (max-width:600px){.mbody{padding:4px 18px 18px}.mhead{padding:18px 18px 4px}.mfoot{padding:10px 16px}.mfoot .est b{font-size:17px}.mfoot .btn{padding:0 14px;font-size:13px}}
 footer{background:var(--lake);color:#fff;font-size:13px;--topo-ink:rgba(255,255,255,.06)}
 footer .in{max-width:1150px;margin:0 auto;padding:28px 16px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
 footer h4{margin:0 0 8px;font-family:var(--display);font-stretch:125%;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
@@ -310,33 +334,19 @@ footer .copy a{text-decoration:underline}
       <button class="x" id="close" aria-label="Close">×</button>
     </div>
     <div class="mbody">
-      <div class="msec">Team perks <span class="msub">• Yours once your event is confirmed</span></div>
-      <div class="perks">
-        <div class="perk"><span class="tag">FREE APPETIZER</span><h4>Team Table Perk</h4>
-          <div class="hint">Show a tournament wristband or digital pass. One free appetizer per table of 4+.</div>
-          <ul><li>Hugo's</li><li>Herman's Ribhouse</li><li>Penguin Ed's B-B-Q</li><li>Tim's Pizza</li></ul></div>
-        <div class="perk"><span class="tag">10% OFF</span><h4>New on the Fayetteville scene</h4>
-          <div class="hint">Try the city's newest spots — great for team dinners.</div>
-          <ul><li>Kai Sushi <span class="new">NEW</span></li><li>Taquería Lucha <span class="new">NEW</span></li><li>Daily Beet <span class="new">NEW</span></li><li>Benny's Bagels <span class="new">NEW</span></li></ul></div>
-        <div class="perk"><span class="tag">TOURNAMENT RATE</span><h4>Stay in Fayetteville</h4>
-          <div class="hint">Optional courtesy room blocks at partner hotels (no stay-to-play).</div>
-          <ul><li>Partner hotels near the venue</li><li>Free breakfast at select hotels</li><li>Late checkout on Sunday</li></ul></div>
-      </div>
+      <ul class="perks2">
+        <li><span class="deal">Free appetizer</span> for team tables of 4+<span class="where">Hugo's · Herman's Ribhouse · Penguin Ed's B-B-Q · Tim's Pizza</span></li>
+        <li><span class="deal">10% off</span> the city's newest spots<span class="where">Kai Sushi · Taquería Lucha · Daily Beet · Benny's Bagels</span></li>
+        <li><span class="deal">Tournament hotel rate</span> at partner hotels<span class="where">Free breakfast at select hotels · Late Sunday checkout · No stay-to-play</span></li>
+      </ul>
 
-      <div class="msec">Custom weekend guide for your families</div>
-      <div class="hint" style="font-size:13.5px;margin-top:4px">EF builds a shareable plan for your exact dates: Hogs games, local events and family stops. Here's a sample.</div>
-      <ul class="plan" id="plan"></ul>
-      <div class="season" id="season"></div>
+      <div class="msec">What to expect</div>
+      <ul class="checks">
+        <li>Apply 30+ days before your event</li>
+        <li>Use it for out-of-town marketing or facility costs</li>
+        <li>Send a quick recap within 30 days after</li>
+      </ul>
 
-      <div class="expect">
-        <div class="msec" style="margin:0 0 6px">What to expect</div>
-        <ul>
-          <li><b>Apply early:</b> Submit at least 30 days out (rolling, first-come basis).</li>
-          <li><b>Eligible uses:</b> Out-of-town event marketing and approved facility costs (no alcohol).</li>
-          <li><b>Simple wrap-up:</b> Share EF logo placement and a quick post-event recap within 30 days.</li>
-        </ul>
-      </div>
-      <button class="btn" id="claim">Request my event proposal ▸</button>
       <div class="apply" id="apply">
         <b>Last step — who should Experience Fayetteville contact about your proposal?</b>
         <div class="hint">Your tournament details below are included with your request.</div>
@@ -362,7 +372,20 @@ footer .copy a{text-decoration:underline}
         <button class="btn" id="send">Send my request</button>
       </div>
       <div class="done" id="done"></div>
-      <div class="note">Estimates follow the Destinations International Event Impact Calculator method (visitor days, room nights and direct spending by category) with proposed planning figures: 3.5 people per hotel room; $130 average nightly room rate; $60 per out-of-town visitor per day ($30 food &amp; beverage, $12 retail, $10 transportation, $8 recreation). Proposed support is 10% of estimated direct visitor spending, up to $15,000. EF's $500/day guideline applies to small community events, not sports tournaments. They are not official Experience Fayetteville funding amounts. Experience Fayetteville determines actual funding and approves all incentives. Restaurant and hotel offers are proposed examples for this prototype and have not been agreed to by these businesses.</div>
+
+      <details class="more">
+        <summary>See a sample weekend</summary>
+        <div class="hint" style="font-size:13.5px;margin:2px 0 8px">EF builds a shareable plan for your exact dates. Here's the idea.</div>
+        <ul class="days" id="plan"></ul>
+        <div class="season" id="season"></div>
+      </details>
+
+      <div class="fp">Proposed rates, not official EF funding. Restaurant and hotel offers are examples only. <details class="fpd"><summary>Details</summary><span>Estimates follow the Destinations International Event Impact Calculator method (visitor days, room nights and direct spending by category) with proposed planning figures: 3.5 people per hotel room; $130 average nightly room rate; $60 per out-of-town visitor per day ($30 food &amp; beverage, $12 retail, $10 transportation, $8 recreation). Proposed support is 10% of estimated direct visitor spending, up to $15,000. EF's $500/day guideline applies to small community events, not sports tournaments. They are not official Experience Fayetteville funding amounts. Experience Fayetteville determines actual funding and approves all incentives. Restaurant and hotel offers are proposed examples for this prototype and have not been agreed to by these businesses.</span></details></div>
+    </div>
+    <div class="mfoot" id="mfoot">
+      <div class="est"><span>Estimated support</span><b id="mAmt">$0</b></div>
+      <button class="btn" id="claim">Request my proposal ▸</button>
+    </div>
     </div>
   </div>
 </div>
@@ -476,12 +499,16 @@ $('#go').onclick=()=>{
   const r=render();
   G=guide(r);
   $('#mTitle').textContent=`Your team perks`;
-  $('#mSub').innerHTML=`Estimated support: <b style="color:var(--orange)">${range(r.base)}</b>. Plus these perks once your event is confirmed.`;
+  $('#mSub').textContent='Yours once your event is confirmed.';
+  $('#mAmt').textContent=range(r.base);
     const dayNames=r.days>=3?['Friday night','Saturday','Sunday']:r.days===2?['Saturday','Sunday']:['Saturday'];
   // one short line per day instead of tabs
-  $('#plan').innerHTML=dayNames.map(d=>`<li><span class="when">${d}</span><br>${G.days[d].map(x=>x[1]).slice(0,2).join(' ')}</li>`).join('');
-  $('#season').innerHTML='<b>Sample '+MONTHS[r.month]+' Highlights:</b> '+G.season;
-  $('#apply').classList.remove('open');$('#done').style.display='none';$('#claim').style.display='block';
+  const SHORT={'Friday night':'Check in near the '+venueWord(r.facility)+', then team dinner on Dickson Street.',
+    'Saturday':'Games all day, then free-appetizer team tables downtown.',
+    'Sunday':'Championships, then a team photo at Old Main on the way home.'};
+  $('#plan').innerHTML=dayNames.map(d=>`<li><b>${d}</b> ${SHORT[d]}</li>`).join('');
+  $('#season').innerHTML='<b>In '+MONTHS[r.month]+':</b> '+G.season.replace(/^(Winter|Spring|Summer|Fall): /,'');
+  $('#apply').classList.remove('open');$('#done').style.display='none';$('#mfoot').style.display='flex';$('.more').open=false;
   $('#ov').classList.add('open');
 };
 const closeOv=()=>{$('#ov').classList.remove('open')};
@@ -495,7 +522,7 @@ function details(r){
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('#claim').onclick=()=>{
   $('#summary').innerHTML=details(calc()).map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('');
-  $('#apply').classList.add('open');$('#claim').style.display='none';$('#aName').focus();
+  $('#apply').classList.add('open');$('#mfoot').style.display='none';$('#apply').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#aName').focus({preventScroll:true}),350);
 };
 $('#send').onclick=()=>{
   const r=calc();
