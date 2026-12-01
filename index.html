@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bring Your Tournament to Fayetteville – Event Support Estimator (Prototype v5)</title>
+<title>Bring Your Tournament to Fayetteville – Event Support Estimator (Prototype v6)</title>
 <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--orange:#fa502c;--orange-dark:#3e4745;--teal:#3e4745;--cream:#fff4e1;--ink:#202020;--text:#111111;--muted:#5E6A6A;--line:#E6DCCB;--lav:#f1f0f8;--green:#2F7D5B;--green-bg:#E5F1EA}
@@ -107,6 +107,7 @@ input[type=range]{padding:0;background:none;border:0;accent-color:var(--orange)}
 .rows{background:#fff;border-radius:2px;padding:12px 18px;margin-top:14px;box-shadow:0 2px 14px rgba(0,0,0,.06)}
 .rows .r{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:7px 0;font-size:14px}
 .rows .r:last-child{border:0}
+.rows .r.sub{font-size:13px;color:var(--muted);padding:4px 0 4px 12px}
 .rows .r b{font-variant-numeric:tabular-nums}
 .match{margin-top:14px;border-left:3px solid var(--orange);background:#fff;border-radius:0 8px 8px 0;padding:10px 14px;font-size:13px;color:var(--muted)}
 .match b.h{display:block;font-size:13px;color:var(--ink);margin-bottom:2px}
@@ -273,6 +274,11 @@ footer .copy a{text-decoration:underline}
         <div class="r"><span>People coming</span><b id="ppl">0</b></div>
         <div class="r"><span>Out-of-town visitors</span><b id="vis">0</b></div>
         <div class="r"><span>Est. hotel room nights <span class="hint">(we estimate)</span></span><b id="rn">0</b></div>
+        <div class="r sub"><span>Lodging</span><b id="cLodging">$0</b></div>
+        <div class="r sub"><span>Food &amp; beverage</span><b id="cFood">$0</b></div>
+        <div class="r sub"><span>Retail</span><b id="cRetail">$0</b></div>
+        <div class="r sub"><span>Local transportation &amp; fuel</span><b id="cTransport">$0</b></div>
+        <div class="r sub"><span>Recreation &amp; entertainment</span><b id="cRecreation">$0</b></div>
         <div class="r"><span>Est. spending in Fayetteville</span><b id="spend" style="color:var(--orange)">$0</b></div>
       </div>
       <button class="btn" id="go">See my event support + team perks ▸</button>
@@ -342,7 +348,7 @@ footer .copy a{text-decoration:underline}
         <button class="btn" id="send">Send my request</button>
       </div>
       <div class="done" id="done"></div>
-      <div class="note">Estimates use proposed rates and planning assumptions (3.5 people per hotel room; $130 average nightly room rate; $60 per out-of-town visitor per day on food, retail and fuel). They are not official Experience Fayetteville funding amounts. Experience Fayetteville determines actual funding and approves all incentives. Restaurant and hotel offers are proposed examples for this prototype and have not been agreed to by these businesses.</div>
+      <div class="note">Estimates follow the Destinations International Event Impact Calculator method (visitor days, room nights and direct spending by category) with proposed planning figures: 3.5 people per hotel room; $130 average nightly room rate; $60 per out-of-town visitor per day ($30 food &amp; beverage, $12 retail, $10 transportation, $8 recreation). Proposed support is 10% of estimated direct visitor spending, at least $500 per day and up to $15,000. They are not official Experience Fayetteville funding amounts. Experience Fayetteville determines actual funding and approves all incentives. Restaurant and hotel offers are proposed examples for this prototype and have not been agreed to by these businesses.</div>
     </div>
   </div>
 </div>
@@ -363,10 +369,19 @@ const MONTHS=['January','February','March','April','May','June','July','August',
 MONTHS.forEach((m,i)=>$('#month').insertAdjacentHTML('beforeend',`<option value="${i}" ${i===2?'selected':''}>${m}${[0,6].includes(i)?' (Incentive Month)':''}</option>`));
 
 /* ---- Proposed rates (easy to change for the pitch) ---- */
-const PER_VISITOR=5;      // $ per out-of-town visitor (headcount-based, no reporting)
+/* v6: modeled on the Destinations International (DI) Event Impact Calculator, Sports Module (youth sports).
+   DI inputs: event type, length, attendees, overnight share, room rate.
+   DI method: visitor days = overnight attendees x days; room nights from overnight attendees;
+   direct visitor spending by category (lodging, food & beverage, retail, local transportation, recreation).
+   Support = a set share of that spending, calibrated so a 12-team, 3-day regional baseball tournament
+   lands at about $5,000-$7,500. */
+const SUPPORT_SHARE=0.10; // proposed: EF support = 10% of estimated direct visitor spending
 const FLOOR_PER_DAY=500;  // matches EF's current ~$500/day guideline
 const CAP=15000;
-const PPL_PER_ROOM=3.5, ROOM_RATE=130, DAILY=60, COACHES=2;
+const PPL_PER_ROOM=3.5, ROOM_RATE=130, COACHES=2;
+// Spending per out-of-town visitor per day, excluding lodging (proposed planning figures, not DI's licensed Fayetteville model)
+const SPEND={food:30,retail:12,transport:10,recreation:8};
+const DAILY=Object.values(SPEND).reduce((a,b)=>a+b,0); // $60
 const SLOW=[0,6];         // EF guideline: slower tourism months are January and July
 const REPEAT_STEP=0.85;   // proposed: repeat events step down 15% (EF guideline: support "will likely be reduced" each time)
 const ATH={Basketball:10,Volleyball:10,Baseball:13,Softball:13,Soccer:16,Lacrosse:18,Football:25,'Cheer / Dance':20,Wrestling:12,'Boxing / Martial arts':8,Pickleball:4,Other:10};
@@ -380,32 +395,36 @@ function calc(){
   const ppl = v('total')>0 ? v('total') : teams*(ath*(1+fans)+COACHES);
   const vis = ppl*awayPct;
   const rn = days>1 ? vis/PPL_PER_ROOM*nights : 0;
-  // EF guideline: ~$500/day baseline, with merit-based scaling for larger non-resident attendance
+  // DI Event Impact Calculator method: direct visitor spending by category
+  const vdays = vis*days;
+  const cat = {lodging:rn*ROOM_RATE, food:vdays*SPEND.food, retail:vdays*SPEND.retail, transport:vdays*SPEND.transport, recreation:vdays*SPEND.recreation};
+  const spend = Object.values(cat).reduce((a,b)=>a+b,0);
+  // Support = 10% of direct visitor spending, never below EF's ~$500/day baseline
   const baseline = vis>0 ? FLOOR_PER_DAY*days : 0;
-  let base = Math.max(baseline, vis*PER_VISITOR);
+  let base = Math.max(baseline, spend*SUPPORT_SHARE);
   let notes=[];
   if(SLOW.includes(month)){base*=1.15;notes.push('+15% slower-month bonus ('+MONTHS[month]+')')}
   if(f.elements.ret.value==='ret'){base*=REPEAT_STEP;notes.push('−15% repeat-event step-down')}
   if(base>CAP)notes.push('Capped at the proposed $'+CAP.toLocaleString()+' maximum');
   base=Math.min(CAP,base);
-  const spend=rn*ROOM_RATE+vis*days*DAILY;
   const dates=f.elements.dates.value.trim(), courts=v('courts'), facility=f.elements.facility.value;
-  return {sport,days,nights,month,teams,ppl,vis,rn,base,spend,notes,dates,courts,facility};
+  return {sport,days,nights,month,teams,ppl,vis,rn,base,spend,cat,vdays,notes,dates,courts,facility};
 }
 /* Headline shows a ±20% range, each end rounded to the nearest $100 */
 const r100=n=>Math.round(n/100)*100;
-const range=b=>b>0?`${money(r100(b*0.8))} – ${money(r100(b*1.2))}`:'$0';
+const range=b=>b>0?`${money(r100(b*0.8))} – ${money(r100(Math.min(CAP,b*1.2)))}`:'$0';
 let lastAmt=null;
 function render(){
   const r=calc();
   $('#awayV').textContent=f.elements.away.value+'%';
   const amt=range(r.base), el=$('#amt');
   if(amt!==lastAmt){ el.textContent=amt; if(lastAmt!==null){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } lastAmt=amt; }
-  $('#policy').textContent=r.vis?`Reflects EF's $500/day baseline plus merit scaling for ~${num(r.vis)} out-of-town visitors.`:'Enter your teams or attendance to see your estimate.';
+  $('#policy').textContent=r.vis?`About 10% of the ${money(r.spend)} your ~${num(r.vis)} out-of-town visitors are estimated to spend here (Destinations International Event Impact Calculator method).`:'Enter your teams or attendance to see your estimate.';
   $('#basis').textContent=r.notes.join(' · ');$('#basis').hidden=!r.notes.length;
   $('#monthBadge').hidden=!SLOW.includes(r.month);
   $('#totalHint').textContent=f.elements.total.value?'Using your total attendance.':r.teams>0?`Auto-estimated at ~${num(r.ppl)} people based on ${num(r.teams)} teams.`:'Enter your number of teams and we\'ll estimate attendance.';
   $('#ppl').textContent=num(r.ppl);$('#vis').textContent=num(r.vis);$('#rn').textContent=num(r.rn);$('#spend').textContent=money(r.spend);
+  [['cLodging','lodging'],['cFood','food'],['cRetail','retail'],['cTransport','transport'],['cRecreation','recreation']].forEach(([id,k])=>$('#'+id).textContent=money(r.cat[k]));
   return r;
 }
 /* Travel choice and the fine-tune slider stay in sync: a choice sets the slider; moving the slider picks the nearest choice */
@@ -487,9 +506,9 @@ $('#send').onclick=()=>{
    Teams and attendance stay blank so the presenter types one number and the estimate jumps. */
 function loadDemo(){
   const set=(n,v)=>{f.elements[n].value=v};
-  set('sport','Baseball'); set('month','5'); set('days','4'); set('teams',''); set('total','');
-  set('ath','13'); set('fans','2'); set('away','90'); syncTravel();
-  set('dates','Jun 3–6, 2027'); set('courts','8'); set('facility','Diamond fields');
+  set('sport','Baseball'); set('month','5'); set('days','3'); set('teams',''); set('total','');
+  set('ath','13'); set('fans','2'); set('away','50'); syncTravel();
+  set('dates','Jun 4–6, 2027'); set('courts','8'); set('facility','Diamond fields');
   $('#aName').value='Demo Director'; $('#aEmail').value='director@example.com';
   $('#aOrg').value='Demo Baseball Club'; $('#aEvent').value='Summer Baseball Classic';
   closeOv(); render(); $('#teams').focus();
